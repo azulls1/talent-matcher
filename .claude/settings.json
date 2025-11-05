@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "NXT AI Development",
+    "type": "ai-development-framework",
+    "version": "3.8.0"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(git:*)",
+      "Bash(curl:*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-user-message.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Telemetry..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-session-start.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Session Start..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-stop.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Agent tracking..."
+          }
+        ]
+      }
+    ]
+  }
+}

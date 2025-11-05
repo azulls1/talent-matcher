@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest Design System</title>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FONTS — Copy these links to your project's <head>
+       ═══════════════════════════════════════════════════════════ -->
+  <!-- Display font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Body font -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Mono font -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       COPY THE <head> SNIPPET ABOVE TO ANY NEW PROJECT
+       Then add styles.css from this design system
+       ═══════════════════════════════════════════════════════════ -->
+
+  <style>
+    /* Preview page styles */
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #F7F8F7;
+      color: #04202C;
+      margin: 0;
+      padding: 2rem;
+      font-size: 15px;
+    }
+    .preview-section {
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+    h1 { font-family: 'Sora', sans-serif; font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { font-family: 'Sora', sans-serif; font-size: 1.25rem; margin: 2rem 0 1rem; color: #304040; }
+    .swatch {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-right: 1rem;
+      margin-bottom: 1rem;
+    }
+    .swatch-color {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .swatch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #5B7065;
+    }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: #EFF2F0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .font-preview {
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid #EFF2F0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-section">
+    <h1>Forest Design System</h1>
+    <p style="color: #5B7065; margin-bottom: 2rem;">
+      Nature-inspired design language for clean, professional web applications.
+    </p>
+
+    <!-- Colors -->
+    <h2>Color Palette</h2>
+    <div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #04202C;"></div>
+        <span class="swatch-label">#04202C</span>
+        <span class="swatch-label">Forest</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #304040;"></div>
+        <span class="swatch-label">#304040</span>
+        <span class="swatch-label">Evergreen</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #5B7065;"></div>
+        <span class="swatch-label">#5B7065</span>
+        <span class="swatch-label">Pine</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #C9D1C8;"></div>
+        <span class="swatch-label">#C9D1C8</span>
+        <span class="swatch-label">Fog</span>
+      </div>
+    </div>
+
+    <!-- Extended scale -->
+    <h2>Gray Scale (Forest-tinted)</h2>
+    <div style="display: flex; gap: 4px; margin-bottom: 1rem;">
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #F7F8F7; border: 1px solid #EFF2F0;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #EFF2F0;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #DFE4E0;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #C9D1C8;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #9EADA3;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #7D8F84;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #5B7065;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #304040;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #1A3036;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #04202C;"></div>
+      <div style="width: 60px; height: 40px; border-radius: 8px; background: #021519;"></div>
+    </div>
+    <div style="display: flex; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7D8F84;">
+      <span style="width: 60px; text-align: center;">50</span>
+      <span style="width: 60px; text-align: center;">100</span>
+      <span style="width: 60px; text-align: center;">200</span>
+      <span style="width: 60px; text-align: center;">300</span>
+      <span style="width: 60px; text-align: center;">400</span>
+      <span style="width: 60px; text-align: center;">500</span>
+      <span style="width: 60px; text-align: center;">600</span>
+      <span style="width: 60px; text-align: center;">700</span>
+      <span style="width: 60px; text-align: center;">800</span>
+      <span style="width: 60px; text-align: center;">900</span>
+      <span style="width: 60px; text-align: center;">950</span>
+    </div>
+
+    <!-- Typography -->
+    <h2>Typography</h2>
+    <div class="font-preview">
+      <p style="font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 4px;">
+        Sora Bold — Display headings
+      </p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7D8F84; margin: 0;">
+        font-family: 'Sora', sans-serif
+      </p>
+    </div>
+    <div class="font-preview">
+      <p style="font-family: 'DM Sans', sans-serif; font-size: 15px; margin: 0 0 4px;">
+        DM Sans Regular — Body text, paragraphs, UI elements. The quick brown fox jumps over the lazy dog.
+      </p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7D8F84; margin: 0;">
+        font-family: 'DM Sans', system-ui, sans-serif — 15px base
+      </p>
+    </div>
+    <div class="font-preview">
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 13px; margin: 0 0 4px;">
+        JetBrains Mono — Code, tags, technical data: VMIP3S0
+      </p>
+      <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7D8F84; margin: 0;">
+        font-family: 'JetBrains Mono', ui-monospace, monospace
+      </p>
+    </div>
+
+    <!-- Info -->
+    <h2>How to Use</h2>
+    <ol style="line-height: 1.8; color: #304040;">
+      <li>Copy the <code>&lt;link&gt;</code> font tags from this file's <code>&lt;head&gt;</code></li>
+      <li>Copy <code>styles.css</code> to your Tailwind CSS v4 project</li>
+      <li>Read the <code>0X-*.md</code> files for component patterns</li>
+      <li>Follow <code>CLAUDE.md</code> for AI-assisted development rules</li>
+    </ol>
+  </div>
+
+</body>
+</html>

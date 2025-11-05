@@ -1,0 +1,306 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   🚀 DESPLIEGUE RÁPIDO - IAGENTEK TALENT MATCHER                    ║
+║   Guía Visual Paso a Paso                                           ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 📋 CHECKLIST PREVIO                                                  │
+└──────────────────────────────────────────────────────────────────────┘
+
+   [✓] VPS con Docker + Portainer + Traefik
+   [✓] Dominio: iagentek.com.mx
+   [✓] Cuenta Hostinger
+   [✓] Cuenta Supabase
+   [✓] OpenAI API Key
+   [✓] FileZilla instalado
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 1: SUPABASE (5 minutos)                                         │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Login: https://app.supabase.com/
+   
+   2. Verifica tablas:
+      ✅ talentmatcher_cvs
+      ✅ talentmatcher_vacantes
+      ✅ talentmatcher_matches
+      ✅ Bucket: TalentMatcher_cvs
+   
+   3. Copia credenciales:
+      Settings → API:
+      📋 Project URL
+      📋 anon key
+      📋 service_role key
+      
+      Settings → Database:
+      📋 Password
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 2: FRONTEND - BUILD (5 minutos)                                 │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Actualiza: frontend/src/environments/environment.prod.ts
+      
+      apiUrl: 'https://api.iagentek.com.mx'
+   
+   2. PowerShell:
+      
+      cd frontend
+      npm run build -- --configuration production
+   
+   3. Verifica: frontend/dist/frontend/browser/
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 3: FRONTEND - SUBIR A HOSTINGER (10 minutos)                    │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. FileZilla:
+      Host: ftp.iagentek.com.mx
+      Usuario: [tu_ftp_user]
+      Password: [tu_ftp_pass]
+      Puerto: 21
+   
+   2. Ve a: /public_html/
+      Borra todo (backup primero)
+   
+   3. Sube:
+      ← frontend/dist/frontend/browser/* (contenido, no carpeta)
+      ← frontend/.htaccess (IMPORTANTE!)
+   
+   4. Estructura final:
+      public_html/
+      ├── .htaccess
+      ├── index.html
+      ├── main-XXX.js
+      └── ...
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 4: DNS - HOSTINGER (10 minutos + espera)                        │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Login: https://hpanel.hostinger.com/
+   
+   2. Dominios → iagentek.com.mx → Zona DNS
+   
+   3. Agregar registros:
+   
+      ┌─────────────────────────────────────┐
+      │ Tipo: A                             │
+      │ Nombre: @                           │
+      │ Apunta a: [IP_VPS]                  │
+      │ TTL: 3600                           │
+      └─────────────────────────────────────┘
+      
+      ┌─────────────────────────────────────┐
+      │ Tipo: A                             │
+      │ Nombre: www                         │
+      │ Apunta a: [IP_VPS]                  │
+      │ TTL: 3600                           │
+      └─────────────────────────────────────┘
+      
+      ┌─────────────────────────────────────┐
+      │ Tipo: A                             │
+      │ Nombre: api                         │
+      │ Apunta a: [IP_VPS]                  │
+      │ TTL: 3600                           │
+      └─────────────────────────────────────┘
+   
+   4. Esperar: 5-30 minutos (propagación DNS)
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 5: BACKEND - PREPARAR (5 minutos)                               │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Crear: .env.production (en la raíz)
+   
+   2. Contenido:
+      
+      SUPABASE_URL=https://xxxxx.supabase.co
+      SUPABASE_ANON_KEY=eyJhbGciOi...
+      SUPABASE_SERVICE_KEY=eyJhbGciOi...
+      DATABASE_URL=postgresql://postgres:[PASS]@db.xxxxx.supabase.co:5432/postgres
+      OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
+      ALLOWED_ORIGINS=https://iagentek.com.mx,https://www.iagentek.com.mx
+      ENVIRONMENT=production
+      PORT=8000
+      STORAGE_BUCKET_NAME=TalentMatcher_cvs
+      MAX_FILE_SIZE_MB=10
+   
+   3. Verifica docker-compose.yml:
+      Cambia el label de Traefik:
+      "traefik.http.routers.iagentek-backend.rule=Host(`api.iagentek.com.mx`)"
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        TU DOMINIO AQUÍ
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 6: BACKEND - PORTAINER (10 minutos)                             │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Login: https://iagentekportainer.iagentek.com.mx
+   
+   2. Stacks → "+ Add stack"
+   
+   3. Configurar:
+      Name: iagentek-talent-matcher
+      Build method: Web editor
+   
+   4. Copiar: docker-compose.yml completo al editor
+   
+   5. Environment variables → Advanced mode
+      Pegar: .env.production completo
+   
+   6. Deploy the stack
+   
+   7. Esperar: 3-5 minutos (building...)
+   
+   8. Verificar: Status = ✅ 1 running
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 7: VERIFICACIONES (5 minutos)                                   │
+└──────────────────────────────────────────────────────────────────────┘
+
+   ✅ Backend:
+      https://api.iagentek.com.mx/
+      Debe mostrar:
+      {
+        "message": "IAgentek Talent Matcher API",
+        "version": "1.0.0",
+        "status": "running"
+      }
+   
+   ✅ Docs deshabilitado:
+      https://api.iagentek.com.mx/docs
+      Debe mostrar: 404 Not Found
+   
+   ✅ Frontend:
+      https://iagentek.com.mx
+      Debe cargar la interfaz premium
+   
+   ✅ Logs en Portainer:
+      Stacks → iagentek-talent-matcher → Logs
+      Sin errores
+   
+   ✅ Health:
+      Container Details → Health
+      Status: Healthy
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 8: PRUEBA FUNCIONAL (5 minutos)                                 │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Abre: https://iagentek.com.mx
+   
+   2. Sube un CV (PDF)
+   
+   3. Pega descripción de vacante
+   
+   4. Click: "Analizar Afinidad"
+   
+   5. Espera 15-30 segundos
+   
+   6. Verifica:
+      ✅ Score aparece (ej: 87%)
+      ✅ 3 métodos de análisis
+      ✅ Recomendaciones
+      ✅ Perfil del candidato
+      ✅ Resumen ejecutivo
+   
+   7. Verifica en Supabase:
+      Table Editor → talentmatcher_matches
+      ✅ Nuevo registro creado
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 🎉 ¡LISTO!                                                            │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Tu aplicación está en PRODUCCIÓN:
+   
+   🌐 Frontend:  https://iagentek.com.mx
+   🔧 Backend:   https://api.iagentek.com.mx
+   🗄️ Database:  Supabase
+   🤖 IA:        OpenAI GPT-4o + GPT-3.5
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 🔧 TROUBLESHOOTING RÁPIDO                                            │
+└──────────────────────────────────────────────────────────────────────┘
+
+   ❌ Backend no responde:
+      → Portainer: Stacks → Logs
+      → Verificar variables de entorno
+      → Restart container
+   
+   ❌ Error CORS:
+      → Verificar ALLOWED_ORIGINS
+      → Debe incluir tu dominio exacto
+   
+   ❌ 502 Bad Gateway:
+      → Backend no está running
+      → Labels de Traefik incorrectos
+      → Red "web" no existe
+   
+   ❌ Frontend carga pero no analiza:
+      → F12 → Console
+      → Verificar URL en environment.prod.ts
+      → Verificar CORS
+   
+   ❌ OpenAI API Error:
+      → Verificar créditos: platform.openai.com
+      → Verificar API key válida
+      → Actualizar en Portainer
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 📊 MONITOREO                                                          │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Portainer Dashboard:
+   → Estado del stack
+   → Logs en tiempo real
+   → Métricas de CPU/RAM
+   → Health checks
+   
+   Comandos útiles (SSH):
+   → docker ps | grep iagentek
+   → docker logs iagentek_talent_matcher_backend
+   → docker restart iagentek_talent_matcher_backend
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 💰 COSTOS MENSUALES                                                  │
+└──────────────────────────────────────────────────────────────────────┘
+
+   VPS (ya lo tienes)         $X/mes
+   Hostinger (ya lo tienes)   $X/mes
+   Supabase Free Tier         $0/mes
+   OpenAI API                 $2-10/mes
+   ────────────────────────────────────
+   Total Extra:               ~$2-10/mes
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   ✅ PRODUCCIÓN EXITOSA                                             ║
+║                                                                      ║
+║   Desarrollado por Samael Hernández                                 ║
+║   Con seguridad enterprise y tecnología 2025                        ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+📧 Soporte: azull.samael@gmail.com
+🌐 Website: iagentek.com
+📖 Guía completa: DESPLIEGUE_PASO_A_PASO.md
+

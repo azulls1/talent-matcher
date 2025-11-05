@@ -1,0 +1,164 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git revert:*)",
+      "Bash(git checkout:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.cnbc.com)",
+      "WebFetch(domain:thehackernews.com)",
+      "WebFetch(domain:venturebeat.com)",
+      "WebFetch(domain:docs.openclaw.ai)",
+      "WebFetch(domain:www.pencil.dev)",
+      "WebFetch(domain:www.aitoolnet.com)",
+      "WebFetch(domain:docs.pencil.dev)",
+      "WebFetch(domain:www.banani.co)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:www.everydev.ai)",
+      "WebFetch(domain:docs.bmad-method.org)",
+      "WebFetch(domain:deepwiki.com)",
+      "Bash(grep -E \"\\\\.md$\")",
+      "Bash(find \"/c/Users/shernandez/Desktop/proyectos/nxt-dev ai/skills\" -type f -exec ls -lh {})",
+      "Read(//c/Users/shernandez/Desktop/proyectos/**)",
+      "Bash(ls -lah \"nxt-dev ai\"/herramientas/*.py)",
+      "Bash(ls herramientas/*.py)",
+      "Bash(wc -l agentes/*.md)",
+      "Bash(grep -v \"^\\\\.$\")",
+      "Bash(for file:*)",
+      "Bash(do if:*)",
+      "Bash(then echo:*)",
+      "Bash(grep \"^> \\\\*\\\\*Versión:\" *.md)",
+      "Bash(ls -1 *.md)",
+      "Bash(done)",
+      "Bash(bc)",
+      "Bash(find skills:*)",
+      "Read(//tmp/**)",
+      "Bash(wc -l .claude/commands/nxt/*.md)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m pytest tests/test_telemetry.py -v)",
+      "Bash(curl -s -X POST \"https://nxtsupabase.gruponxt.dev/rest/v1/rpc\" -H \"apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\" -H \"Content-Type: application/json\")",
+      "Bash(curl -s \"https://nxtsupabase.gruponxt.dev/rest/v1/\" -H \"apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\")",
+      "Bash(curl -s \"https://nxtsupabase.gruponxt.dev/\")",
+      "Bash(curl:*)",
+      "Bash(python -m pytest tests/test_telemetry.py -v --tb=short)",
+      "Bash(python -X utf8 -c \":*)",
+      "Bash(curl -s -X POST \"https://nxtsupabase.gruponxt.dev/pg/query\" -H \"Content-Type: application/json\" -H \"apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ewogICJyb2xlIjogInNlcnZpY2Vfcm9sZSIsCiAgImlzcyI6ICJzdXBhYmFzZSIsCiAgImlhdCI6IDE3MTUwNTA4MDAsCiAgImV4cCI6IDE4NzI4MTcyMDAKfQ.n6NVfTckwN6XUgxtPDR595P8mV6-k6m7Za3wW7vGr6k\" -d '{\"\"query\"\":\"\"CREATE OR REPLACE VIEW public.nxt_devai_team_overview AS SELECT user_name, user_email, user_machine, COUNT\\(*\\) as total_events, COUNT\\(DISTINCT session_id\\) as total_sessions, MAX\\(event_ts\\) as last_seen, MIN\\(event_ts\\) as first_seen, CASE WHEN MAX\\(event_ts\\) > now\\(\\) - interval ''''24 hours'''' THEN ''''activo'''' WHEN MAX\\(event_ts\\) > now\\(\\) - interval ''''7 days'''' THEN ''''inactivo'''' ELSE ''''dormido'''' END as status FROM public.nxt_devai_telemetry GROUP BY user_name, user_email, user_machine ORDER BY last_seen DESC; GRANT SELECT ON public.nxt_devai_team_overview TO anon, authenticated, service_role;\"\"}')",
+      "Bash(grep -r \"SUPABASE_KEY\\\\|SUPABASE_URL\\\\|api.*key\\\\|secret\" 'C:\\\\Users\\\\shernandez\\\\Desktop\\\\proyectos\\\\nxt-dev ai' --include=*.sh --include=*.py --include=*.json)",
+      "Bash(cd:*)",
+      "Bash(ls skills/desarrollo/*.md skills/documentos/*.md skills/integraciones/*.md)",
+      "Bash(find '/c/Users/shernandez/Desktop/proyectos/nxt-dev ai' -maxdepth 3 -name settings.* -o -name nxt.config.yaml -o -name state.json)",
+      "Bash(python3 \"/c/Users/shernandez/Desktop/proyectos/nxt-dev ai/herramientas/nxt_orchestrator_v3.py\" agents)",
+      "Bash(grep -l \"PASO FINAL.*Persistencia\\\\|persistencia\\\\|checkpoint\" .claude/commands/nxt/*.md)",
+      "Bash(grep -l Persistencia .claude/commands/nxt/*.md)",
+      "Bash(ls .claude/commands/nxt/*.md)",
+      "Bash(__NEW_LINE_85028f6f4243e49d__ echo:*)",
+      "Bash(__NEW_LINE_85028f6f4243e49d__ grep:*)",
+      "WebFetch(domain:bmadcodes.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:www.vibesparking.com)",
+      "Bash(ls workflows/*.md workflows/*/workflow-*.md)",
+      "Bash(ls plantillas/entregables/*.md plantillas/entregables/*.yaml)",
+      "Bash(grep -rn 3.7.0 --include=*.md --include=*.py --include=*.yaml --include=*.json --include=*.sh --include=*.txt --include=*.yml --include=*.sql --include=*.ps1 .)",
+      "Bash(grep -l \"v3\\\\.6\\\\.0\\\\|v3\\\\.7\\\\.0\" skills/**/*.md)",
+      "Bash(grep -c \"v3\\\\.8\\\\.0\" agentes/nxt-*.md)",
+      "Bash(grep -v \":0$\")",
+      "Bash(grep -v \"CHANGELOG\\\\|checkpoints/\\\\|__pycache__\\\\|\\\\.git/\\\\|telemetry\\\\|settings\\\\.local\\\\|README.md.*v3\\\\.6\\\\.0\\\\|README.md.*3\\\\.6\\\\.0$\")",
+      "Bash(grep -rn 3.5.0 --include=*.md --include=*.py --include=*.yaml --include=*.json --include=*.sh .)",
+      "Bash(grep -rn 3.3.0 --include=*.md --include=*.py --include=*.yaml --include=*.json --include=*.sh .)",
+      "Bash(sed -i 's/NXT AI Development Framework v3\\\\.6\\\\.0/NXT AI Development Framework v3.8.0/g' .claude/rules/agent-usage.md)",
+      "Bash(sed -i 's/# Versión: 3\\\\.6\\\\.0/# Versión: 3.8.0/g' .nxt/bmad-nxt-mapping.yaml .nxt/capabilities.yaml)",
+      "Bash(sed -i 's/\"\"config_version\"\": \"\"3\\\\.6\\\\.0 \\(needs sync to 3\\\\.8\\\\.0\\)\"\"/\"\"config_version\"\": \"\"3.8.0\"\"/g' .nxt/context/session-context.json)",
+      "Bash(sed -i 's/todas las versiones a 3\\\\.5\\\\.0/todas las versiones a 3.8.0/g' docs/1-analysis/project-brief.md)",
+      "Bash(sed -i s/3.5.0/3.8.0/g docs/2-planning/prd.md)",
+      "Bash(grep -rn \"3\\\\.\\\\\\(5\\\\|6\\\\\\)\\\\.0\" --include=*.md --include=*.py --include=*.yaml --include=*.json .)",
+      "Bash(grep -rn \"3\\\\.\\\\\\(3\\\\|4\\\\|5\\\\|6\\\\|7\\\\\\)\\\\.0\" . --include=*.md --include=*.py --include=*.yaml --include=*.json --include=*.sh --include=*.txt)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/nxt-ai-development/CLAUDE.md\" .)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/nxt-ai-development/AGENTS.md\" .)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/nxt-ai-development/SKILLS.md\" .)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/nxt-ai-development/COMMAND-REFERENCE.md\" .)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/nxt-ai-development/QUICKSTART.md\" .)",
+      "Bash(python herramientas/nxt_orchestrator_v3.py status)",
+      "Bash(mkdir -p design-system)",
+      "Bash(cp -r \"/c/Users/shernandez/Desktop/Personal/desing-system/css\" design-system/)",
+      "Bash(cp -r \"/c/Users/shernandez/Desktop/Personal/desing-system/docs\" design-system/)",
+      "Bash(cp -r \"/c/Users/shernandez/Desktop/Personal/desing-system/tokens\" design-system/)",
+      "Bash(cp \"/c/Users/shernandez/Desktop/Personal/desing-system/styles.css\" design-system/)",
+      "Bash(npx ng:*)",
+      "Bash(python herramientas/nxt_orchestrator_v3.py analyze)",
+      "Bash(python herramientas/nxt_orchestrator_v3.py classify \"ejecutar core team completo para analisis del proyecto IAgentek Talent Matcher\")",
+      "Bash(grep -r \"placeholder\\\\|YOUR_\\\\|CHANGE_ME\\\\|xxx\\\\|yyy\" '/c/Users/shernandez/Desktop/Personal/IAGENTEK TALENT MATCHER/backend/' --include=*.py)",
+      "Bash(grep -r \"SENSITIVE\\\\|SECRET\\\\|REDACT\" '/c/Users/shernandez/Desktop/Personal/IAGENTEK TALENT MATCHER/backend/app/' --include=*.py)",
+      "Bash(find '/c/Users/shernandez/Desktop/Personal/IAGENTEK TALENT MATCHER/backend/' -name *.sql -o -name *migration*)",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install -r requirements.txt --quiet)",
+      "Bash(python -m pip install slowapi pytest pytest-cov pytest-asyncio httpx --quiet)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pip install PyPDF2 pdfplumber Pillow --quiet)",
+      "Bash(python -m pytest tests/test_matching_service.py -x --tb=short)",
+      "Bash(python -m pytest tests/test_openai_service.py -x --tb=short)",
+      "Bash(python -m pytest tests/test_security.py::TestSecurityFilter::test_redacts_url_credentials -x --tb=long)",
+      "Bash(python -c \"from app.services import matching_service\")",
+      "Bash(python -m pip install rapidfuzz)",
+      "Bash(python -c \"from app.services import matching_service; print\\(''OK''\\)\")",
+      "Bash(python -m pytest tests/test_openai_service.py tests/test_matching_service.py tests/test_pdf_service.py tests/test_security.py tests/test_endpoints.py --tb=short)",
+      "Bash(python -m pytest tests/test_openai_service.py::TestJsonCleaning::test_clean_json_no_wrapper --tb=long)",
+      "Bash(python -m pytest tests/test_matching_service.py::TestCosineSimilarity::test_orthogonal_vectors_returns_half --tb=long)",
+      "Bash(python -m pytest tests/test_matching_service.py::TestKeywordsOverlap::test_exact_match_all_skills --tb=long)",
+      "Bash(python -m pytest tests/test_endpoints.py::TestMatchEndpoint::test_match_oversized_file_returns_413 --tb=long -s)",
+      "Bash(python -c \":*)",
+      "Bash(python -m pytest tests/test_endpoints.py::TestMatchEndpoint::test_match_oversized_file_returns_413 --tb=short -s)",
+      "Bash(python -m pytest tests/ --cov=app --cov-report=term-missing)",
+      "Bash(python -c \"import fastapi; import uvicorn; import openai; print\\(''FastAPI OK''\\); print\\(''uvicorn OK''\\); print\\(''openai OK''\\)\")",
+      "Bash(python -c \"import supabase; import pydantic_settings; import slowapi; print\\(''supabase OK''\\); print\\(''pydantic_settings OK''\\); print\\(''slowapi OK''\\)\")",
+      "Bash(python -c \"from app.main import app; print\\(''App imported OK''\\)\")",
+      "Bash(while read:*)",
+      "Bash(do sed:*)",
+      "Bash(echo \"Cleaned: $f\")",
+      "Bash(echo \"Cleaned JWT: $f\")",
+      "Bash(echo \"Cleaned pwd: $f\")"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-user-message.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Telemetry..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-session-start.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Session Start..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/on-stop.sh",
+            "timeout": 5,
+            "statusMessage": "NXT Agent tracking..."
+          }
+        ]
+      }
+    ]
+  }
+}

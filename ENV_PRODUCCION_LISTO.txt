@@ -1,0 +1,22 @@
+# ===================================================================
+# VARIABLES DE ENTORNO - PRODUCCIÓN
+# IAgentek Talent Matcher - Backend
+# LISTO PARA COPIAR A PORTAINER
+# ===================================================================
+
+# ===== Supabase =====
+SUPABASE_URL=https://iagenteksupabase.iagentek.com.mx
+SUPABASE_ANON_KEY=YOUR_SUPABASE_KEY_HERE
+SUPABASE_SERVICE_KEY=YOUR_SUPABASE_KEY_HERE
+DATABASE_URL=postgresql://postgres:YOUR_DB_PASSWORD@iagenteksupabase.iagentek.com.mx:5432/postgres
+STORAGE_BUCKET_NAME=TalentMatcher_cvs
+
+# ===== OpenAI =====
+OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
+
+# ===== Configuración =====
+ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
+ENVIRONMENT=production
+PORT=8000
+MAX_FILE_SIZE_MB=10
+

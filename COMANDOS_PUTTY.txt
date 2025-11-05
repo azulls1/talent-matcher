@@ -1,0 +1,89 @@
+# ===================================================================
+# COMANDOS PARA COPIAR/PEGAR EN PUTTY
+# ===================================================================
+
+# -------------------------
+# PASO 1: Crear directorio
+# -------------------------
+mkdir -p /root/iagentek-talent-matcher
+cd /root/iagentek-talent-matcher
+pwd
+
+
+# -------------------------
+# PASO 2: Verificar que el backend está subido
+# (Después de usar WinSCP para subir los archivos)
+# -------------------------
+ls -la
+ls -la backend/
+
+
+# -------------------------
+# PASO 3: Construir la imagen Docker
+# -------------------------
+docker build -t iagentek/talent-matcher-backend:latest ./backend
+
+
+# -------------------------
+# PASO 4: Verificar que la imagen se creó
+# -------------------------
+docker images | grep iagentek
+
+
+# -------------------------
+# PASO 5: Verificar que la red existe
+# -------------------------
+docker network ls | grep iagenteknet
+
+
+# ===================================================================
+# COMANDOS ÚTILES DESPUÉS DEL DEPLOY
+# ===================================================================
+
+# Ver todos los servicios
+docker service ls
+
+# Ver logs en tiempo real del backend
+docker service logs -f talent-matcher_backend
+
+# Ver estado del servicio
+docker service ps talent-matcher_backend
+
+# Reiniciar el servicio (si es necesario)
+docker service update --force talent-matcher_backend
+
+# Ver uso de recursos
+docker stats
+
+# Ver todas las imágenes
+docker images
+
+# Limpiar imágenes no usadas (opcional)
+docker image prune -a
+
+
+# ===================================================================
+# SOLUCIÓN DE PROBLEMAS
+# ===================================================================
+
+# Si la imagen no aparece, reconstruir:
+cd /root/iagentek-talent-matcher
+docker build -t iagentek/talent-matcher-backend:latest ./backend
+
+# Si la red no existe, crear:
+docker network create --driver overlay iagenteknet
+
+# Ver logs del servicio:
+docker service logs talent-matcher_backend
+
+# Ver detalles del servicio:
+docker service inspect talent-matcher_backend
+
+# Verificar conectividad a Supabase:
+curl https://iagenteksupabase.iagentek.com.mx
+
+
+# ===================================================================
+# FIN
+# ===================================================================
+

@@ -1,0 +1,183 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║        🚀 DESPLIEGUE RÁPIDO A PRODUCCIÓN 🚀                     ║
+║                                                                  ║
+║           IAgentek Talent Matcher                                ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════
+  OPCIÓN 1: DESPLIEGUE AUTOMÁTICO (RECOMENDADO)
+═══════════════════════════════════════════════════════════════════
+
+1️⃣  ACTUALIZAR URL DEL BACKEND:
+
+    📝 Edita: frontend/src/environments/environment.prod.ts
+    
+    Cambia:
+    apiUrl: 'https://tu-proyecto.up.railway.app'
+    
+    Por tu URL real de Railway (la obtendrás en el paso 3)
+
+
+2️⃣  EJECUTAR SCRIPT DE DESPLIEGUE:
+
+    .\deploy.ps1
+    
+    Esto generará la carpeta: deploy-hostinger\
+
+
+3️⃣  SUBIR BACKEND A RAILWAY:
+
+    a) Ve a: https://railway.app
+    b) Click "New Project"
+    c) Selecciona "Deploy from GitHub" o "Empty Project"
+    d) Sube la carpeta: backend\
+    
+    e) Configura Variables de Entorno:
+       ┌────────────────────────────────────────────────┐
+       │ SUPABASE_URL = https://iagenteksupabase...     │
+       │ SUPABASE_KEY = tu_supabase_anon_key            │
+       │ STORAGE_BUCKET_NAME = TalentMatcher_cvs        │
+       │ OPENAI_API_KEY = sk-proj-YOUR_OPENAI_API_KEY_HERE...                   │
+       │ ENVIRONMENT = production                       │
+       │ ALLOWED_ORIGINS = https://tu-dominio.com       │
+       │ PORT = 8000                                    │
+       └────────────────────────────────────────────────┘
+    
+    f) Click "Deploy"
+    g) Copia la URL generada (ej: https://xxx.up.railway.app)
+
+
+4️⃣  ACTUALIZAR Y RECONSTRUIR (SI CAMBIÓ LA URL):
+
+    Si la URL de Railway cambió, vuelve al paso 1 y 2
+
+
+5️⃣  SUBIR FRONTEND A HOSTINGER:
+
+    📁 Archivos a subir: deploy-hostinger\*
+    
+    Via FTP (FileZilla):
+    ┌────────────────────────────────────────────────┐
+    │ 1. Abre FileZilla                              │
+    │ 2. Conecta a: ftp.tu-dominio.com               │
+    │ 3. Usuario: tu_usuario_ftp                     │
+    │ 4. Password: tu_password_ftp                   │
+    │ 5. Ve a: public_html/                          │
+    │ 6. Sube TODO de deploy-hostinger\              │
+    │    (solo el contenido, no la carpeta)          │
+    └────────────────────────────────────────────────┘
+    
+    Via File Manager de Hostinger:
+    ┌────────────────────────────────────────────────┐
+    │ 1. Login en Hostinger Panel                    │
+    │ 2. File Manager                                │
+    │ 3. public_html/                                │
+    │ 4. Upload → Selecciona todos los archivos      │
+    │    de deploy-hostinger\                        │
+    └────────────────────────────────────────────────┘
+
+
+6️⃣  VERIFICAR:
+
+    ✅ Frontend: https://tu-dominio.com
+    ✅ Backend: https://tu-proyecto.up.railway.app
+    ✅ Sube un CV de prueba
+    ✅ Verifica que el análisis funcione
+
+
+═══════════════════════════════════════════════════════════════════
+  OPCIÓN 2: DESPLIEGUE MANUAL
+═══════════════════════════════════════════════════════════════════
+
+1️⃣  BUILD FRONTEND:
+    cd frontend
+    npm run build -- --configuration production
+
+
+2️⃣  BACKEND A RAILWAY:
+    # Instalar Railway CLI
+    npm install -g @railway/cli
+    
+    # Deploy
+    cd backend
+    railway login
+    railway init
+    railway up
+    
+    # Configurar variables
+    railway variables
+
+
+3️⃣  SUBIR A HOSTINGER:
+    Sube el contenido de: frontend/dist/frontend/browser/
+    A: public_html/
+
+
+═══════════════════════════════════════════════════════════════════
+  CHECKLIST FINAL
+═══════════════════════════════════════════════════════════════════
+
+Backend (Railway):
+  [ ] Proyecto creado
+  [ ] Variables de entorno configuradas
+  [ ] Deployment exitoso
+  [ ] URL copiada
+  [ ] Logs sin errores
+
+Frontend (Hostinger):
+  [ ] URL del backend actualizada en environment.prod.ts
+  [ ] Build ejecutado sin errores
+  [ ] Archivos subidos a public_html/
+  [ ] .htaccess incluido
+  [ ] index.html visible en la raíz
+
+Verificación:
+  [ ] Frontend carga correctamente
+  [ ] No hay errores en F12 Console
+  [ ] Backend responde (Health Check)
+  [ ] CORS configurado correctamente
+  [ ] Análisis de CV funciona
+  [ ] Datos se guardan en Supabase
+
+
+═══════════════════════════════════════════════════════════════════
+  URLS IMPORTANTES
+═══════════════════════════════════════════════════════════════════
+
+Railway:    https://railway.app
+Hostinger:  https://hpanel.hostinger.com
+Supabase:   https://iagenteksupabase.iagentek.com.mx
+
+Documentación completa: DESPLIEGUE_PRODUCCION.md
+
+
+═══════════════════════════════════════════════════════════════════
+  TROUBLESHOOTING RÁPIDO
+═══════════════════════════════════════════════════════════════════
+
+❌ Error CORS:
+   → Backend: Verifica ALLOWED_ORIGINS en Railway
+   → Frontend: Verifica apiUrl en environment.prod.ts
+
+❌ 404 en rutas:
+   → Verifica que .htaccess esté en public_html/
+
+❌ Backend no responde:
+   → Railway logs: railway logs
+   → Verifica PORT=8000 en variables
+
+❌ OpenAI error:
+   → Verifica OPENAI_API_KEY en Railway variables
+
+
+═══════════════════════════════════════════════════════════════════
+  SOPORTE
+═══════════════════════════════════════════════════════════════════
+
+Para más detalles, consulta: DESPLIEGUE_PRODUCCION.md
+
+🎉 ¡Buena suerte con el despliegue! 🚀
+

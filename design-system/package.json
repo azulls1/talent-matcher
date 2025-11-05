@@ -1,0 +1,37 @@
+{
+  "name": "@forest-ds/core",
+  "version": "1.0.0",
+  "description": "Forest Design System — Nature-inspired Tailwind CSS v4 component library",
+  "author": "Equipo 1073F — Equipo PLN",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "tailwindcss",
+    "forest",
+    "components",
+    "css"
+  ],
+  "type": "module",
+  "main": "css/forest.css",
+  "exports": {
+    ".": "./css/forest.css",
+    "./theme": "./css/forest-theme.css",
+    "./components": "./css/forest-components.css",
+    "./utilities": "./css/forest-utilities.css",
+    "./animations": "./css/forest-animations.css",
+    "./layout": "./css/forest-layout.css",
+    "./print": "./css/forest-print.css",
+    "./dark-surface": "./css/forest-dark-surface.css",
+    "./tokens": "./tokens/design-tokens.json"
+  },
+  "files": [
+    "css/",
+    "docs/",
+    "tokens/",
+    "CLAUDE.md",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "tailwindcss": ">=4.0.0"
+  }
+}

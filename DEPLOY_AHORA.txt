@@ -1,0 +1,193 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║        🚀 DESPLIEGUE ULTRA-RÁPIDO 🚀                            ║
+║                                                                  ║
+║           IAgentek Talent Matcher                                ║
+║           VPS + Portainer + Hostinger                            ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════
+  PASO 1: DNS (HOSTINGER) - 5 minutos
+═══════════════════════════════════════════════════════════════════
+
+1. Login en Hostinger → Dominios → iagentek.com.mx → DNS
+
+2. Agrega estos registros:
+
+   ┌──────────────────────────────────────────────┐
+   │ Tipo: A                                      │
+   │ Nombre: @                                    │
+   │ Valor: [IP_DE_TU_VPS]                        │
+   │ TTL: 3600                                    │
+   └──────────────────────────────────────────────┘
+
+   ┌──────────────────────────────────────────────┐
+   │ Tipo: A                                      │
+   │ Nombre: api                                  │
+   │ Valor: [IP_DE_TU_VPS]                        │
+   │ TTL: 3600                                    │
+   └──────────────────────────────────────────────┘
+
+3. Espera 5 minutos (propagación)
+
+
+═══════════════════════════════════════════════════════════════════
+  PASO 2: FRONTEND (HOSTINGER) - 10 minutos
+═══════════════════════════════════════════════════════════════════
+
+1. Edita: frontend/src/environments/environment.prod.ts
+   
+   apiUrl: 'https://api.iagentek.com.mx'
+
+2. Build:
+   
+   cd frontend
+   npm run build -- --configuration production
+
+3. Sube a Hostinger (FTP):
+   
+   Carpeta origen: frontend/dist/frontend/browser/*
+   Destino: public_html/
+   
+   ⚠️ IMPORTANTE: Subir también frontend/.htaccess
+
+
+═══════════════════════════════════════════════════════════════════
+  PASO 3: BACKEND (PORTAINER) - 15 minutos
+═══════════════════════════════════════════════════════════════════
+
+1. Abre Portainer:
+   
+   https://iagentekportainer.iagentek.com.mx
+
+2. Stacks → "+ Add stack"
+
+3. Name: iagentek-backend
+
+4. Build method: "Web editor"
+
+5. Pega el contenido de: docker-compose.yml
+
+6. Environment variables → "Load from .env file"
+   
+   Pega:
+   ┌──────────────────────────────────────────────┐
+   │ SUPABASE_URL=https://iagenteksupabase...     │
+   │ SUPABASE_ANON_KEY=eyJhb...                   │
+   │ SUPABASE_SERVICE_KEY=eyJhb...                │
+   │ DATABASE_URL=postgresql://postgres:...       │
+   │ OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE...                   │
+   │ ALLOWED_ORIGINS=https://iagentek.com.mx,...  │
+   │ STORAGE_BUCKET_NAME=TalentMatcher_cvs        │
+   └──────────────────────────────────────────────┘
+
+7. Click: "Deploy the stack"
+
+8. Espera 3-5 minutos (build + start)
+
+
+═══════════════════════════════════════════════════════════════════
+  PASO 4: VERIFICAR - 5 minutos
+═══════════════════════════════════════════════════════════════════
+
+✅ Backend:
+   
+   https://api.iagentek.com.mx/
+   
+   Debe mostrar:
+   {
+     "message": "IAgentek Talent Matcher API",
+     "status": "running"
+   }
+
+✅ Frontend:
+   
+   https://iagentek.com.mx
+   
+   Debe cargar la interfaz
+
+✅ Funcional:
+   
+   1. Sube un CV de prueba
+   2. Pega una descripción de vacante
+   3. Click "Analizar Afinidad"
+   4. Verifica resultados
+
+
+═══════════════════════════════════════════════════════════════════
+  RESUMEN VISUAL
+═══════════════════════════════════════════════════════════════════
+
+Usuario
+  ↓
+iagentek.com.mx (Hostinger) → Frontend
+  ↓ API calls
+api.iagentek.com.mx (VPS) → Backend
+  ↓
+Supabase → Database
+
+
+═══════════════════════════════════════════════════════════════════
+  CREDENCIALES NECESARIAS
+═══════════════════════════════════════════════════════════════════
+
+Obtener de:
+
+1. Supabase:
+   Dashboard → Settings → API
+   - URL
+   - anon key
+   - service_role key
+
+2. OpenAI:
+   platform.openai.com/api-keys
+   - API Key (sk-proj-YOUR_OPENAI_API_KEY_HERE...)
+
+3. Hostinger:
+   - Usuario FTP
+   - Password FTP
+
+
+═══════════════════════════════════════════════════════════════════
+  SI ALGO FALLA
+═══════════════════════════════════════════════════════════════════
+
+Backend no responde:
+  → Portainer → Logs del contenedor
+
+CORS error:
+  → Verifica ALLOWED_ORIGINS
+
+502 Bad Gateway:
+  → Verifica que Traefik esté corriendo
+  → docker ps | grep traefik
+
+OpenAI error:
+  → Verifica API key y créditos
+
+
+═══════════════════════════════════════════════════════════════════
+  DOCUMENTACIÓN COMPLETA
+═══════════════════════════════════════════════════════════════════
+
+📖 Guía completa: DESPLIEGUE_VPS_PORTAINER.md
+📖 Seguridad: SEGURIDAD.md
+📖 README: README.md
+
+
+═══════════════════════════════════════════════════════════════════
+  TIEMPO TOTAL ESTIMADO
+═══════════════════════════════════════════════════════════════════
+
+DNS:           5 minutos
+Frontend:     10 minutos
+Backend:      15 minutos
+Verificación:  5 minutos
+──────────────────────────
+TOTAL:        35 minutos
+
+
+🎉 ¡Tu aplicación estará en producción en menos de 1 hora! 🚀
+

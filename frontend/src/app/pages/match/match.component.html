@@ -1,0 +1,465 @@
+<!-- Particulas decorativas -->
+<div class="particle" *ngFor="let p of particles"
+     [style.left.%]="p.x"
+     [style.animation-delay.s]="p.delay"></div>
+
+<!-- Header Principal -->
+<header class="main-header">
+  <div class="header-content">
+    <div class="header-logo">
+      <span class="logo-name">IAgentek</span>
+      <span class="logo-badge">AI</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#" class="nav-link active">Analisis</a>
+      <a href="#" class="nav-link" (click)="showInfo($event)">Como funciona</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Contenedor Principal -->
+<div class="app-container">
+
+  <!-- Header de Pagina -->
+  <div class="page-header">
+    <div class="header-decoration"></div>
+    <div class="logo-container">
+      <h1 class="page-title">Talent Matcher AI</h1>
+      <p class="subtitle">Analisis inteligente de compatibilidad entre candidatos y vacantes</p>
+    </div>
+  </div>
+
+  <!-- Grid Principal -->
+  <div class="main-grid">
+
+    <!-- Card CV con Drag & Drop -->
+    <div class="glass-card"
+         [class.dragging]="isDragging"
+         (dragenter)="onDragEnter($event)"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event)">
+
+      <!-- Overlay de drag & drop (pointer-events: none para no interferir con drop) -->
+      <div class="drag-overlay" [class.visible]="isDragging">
+        <div class="drag-overlay-content">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-text-primary);">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          <h3>Suelta tu CV aqui</h3>
+          <p>Solo archivos PDF</p>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </span>
+          Curriculum Vitae
+        </h2>
+
+        <!-- File Upload -->
+        <div class="file-input-wrapper">
+          <label class="file-input-label">
+            <span *ngIf="!file">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px;">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+              Subir PDF del CV o arrastrar aqui
+            </span>
+            <span *ngIf="file" style="color: var(--accent); font-weight: 600;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px;color:#059669;">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              {{ file.name }}
+            </span>
+            <input
+              type="file"
+              class="file-input-hidden"
+              accept="application/pdf"
+              (change)="onFile($event)"
+            />
+          </label>
+        </div>
+
+        <div style="text-align: center; margin: 0.75rem 0; color: var(--color-text-muted); font-size: 13px;">
+          ─── o ───
+        </div>
+
+        <!-- Text Input -->
+        <textarea
+          class="custom-textarea"
+          placeholder="Pega aqui el texto completo del CV del candidato...&#10;&#10;Incluye: nombre, experiencia, habilidades, educacion, tecnologias..."
+          [(ngModel)]="cvText"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Card Vacante -->
+    <div class="glass-card">
+      <div class="input-section">
+        <h2 class="section-title">
+          <span class="section-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </span>
+          Descripcion de Vacante
+        </h2>
+
+        <textarea
+          class="custom-textarea"
+          placeholder="Pega aqui la descripcion completa de la vacante...&#10;&#10;Incluye: titulo del puesto, requisitos, experiencia requerida, habilidades tecnicas, responsabilidades..."
+          [(ngModel)]="jdText"
+        ></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Area de Acciones -->
+  <div class="actions-area">
+    <button
+      class="btn-premium btn-primary"
+      (click)="calcular()"
+      [disabled]="loading"
+    >
+      <span *ngIf="!loading">Analizar Afinidad</span>
+      <span *ngIf="loading">Analizando...</span>
+    </button>
+
+    <button
+      class="btn-premium btn-secondary"
+      (click)="limpiarTodo()"
+      [disabled]="loading"
+    >
+      Nueva Prueba
+    </button>
+  </div>
+
+  <!-- Spinner de Carga -->
+  <div *ngIf="loading" style="text-align: center;">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <span style="font-size: 14px; font-weight: 600; color: var(--color-text-primary);">
+        Procesando con IA...
+      </span>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div *ngIf="result && !loading" class="results-container">
+
+    <!-- Score Principal -->
+    <div class="score-display">
+      <div class="score-label">Score de Compatibilidad</div>
+      <div class="score-value">{{ (result.score_final * 100) | number:'1.0-0' }}%</div>
+      <div class="score-label" style="margin-top: 0.75rem;">
+        {{ getScoreText(result.score_final) }}
+      </div>
+    </div>
+
+    <!-- Analisis Detallado -->
+    <div class="glass-card" *ngIf="result.items && result.items.length > 0">
+      <h3 class="section-title">
+        <span class="section-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </span>
+        Analisis Detallado
+      </h3>
+
+      <div class="analysis-grid">
+        <div class="analysis-item" *ngFor="let item of result.items">
+          <div class="analysis-method">{{ getMethodName(item.metodo) }}</div>
+          <div class="analysis-description">{{ getMethodDescription(item.metodo) }}</div>
+          <div class="analysis-score">{{ (item.score * 100) | number:'1.0-0' }}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recomendaciones -->
+    <div class="recommendations" *ngIf="result.recomendaciones && result.recomendaciones.length > 0">
+      <h3 class="recommendations-title">
+        <span class="section-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/>
+            <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+          </svg>
+        </span>
+        Recomendaciones IA
+      </h3>
+
+      <div
+        class="recommendation-item"
+        *ngFor="let rec of result.recomendaciones; let i = index"
+      >
+        <strong style="color: var(--color-text-primary);">{{ i + 1 }}.</strong> {{ rec }}
+      </div>
+    </div>
+
+    <!-- Informacion del Candidato -->
+    <div class="candidate-profile" *ngIf="result.candidate_info">
+      <h3 class="candidate-profile-title">
+        Perfil del Candidato
+      </h3>
+
+      <!-- Informacion de Contacto -->
+      <div class="profile-section">
+        <h4 class="profile-section-title">Informacion de Contacto</h4>
+        <div class="profile-grid">
+          <div class="profile-item" *ngIf="result.candidate_info.name">
+            <span class="profile-label">Nombre</span>
+            <span class="profile-value">{{ result.candidate_info.name }}</span>
+          </div>
+          <div class="profile-item" *ngIf="result.candidate_info.email">
+            <span class="profile-label">Email</span>
+            <span class="profile-value">
+              <a [href]="'mailto:' + result.candidate_info.email" target="_blank">
+                {{ result.candidate_info.email }}
+              </a>
+            </span>
+          </div>
+          <div class="profile-item" *ngIf="result.candidate_info.phone">
+            <span class="profile-label">Telefono</span>
+            <span class="profile-value">
+              <a [href]="'tel:' + result.candidate_info.phone">
+                {{ result.candidate_info.phone }}
+              </a>
+            </span>
+          </div>
+          <div class="profile-item" *ngIf="result.candidate_info.location">
+            <span class="profile-label">Ubicacion</span>
+            <span class="profile-value">{{ result.candidate_info.location }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enlaces y Portafolio -->
+      <div class="profile-section" *ngIf="result.candidate_info.linkedin || result.candidate_info.github || result.candidate_info.portfolio || result.candidate_info.website">
+        <h4 class="profile-section-title">Enlaces y Portafolio</h4>
+        <div class="profile-links">
+          <a *ngIf="result.candidate_info.linkedin" [href]="result.candidate_info.linkedin" target="_blank" class="profile-link linkedin">
+            LinkedIn
+          </a>
+          <a *ngIf="result.candidate_info.github" [href]="result.candidate_info.github" target="_blank" class="profile-link github">
+            GitHub
+          </a>
+          <a *ngIf="result.candidate_info.portfolio" [href]="result.candidate_info.portfolio" target="_blank" class="profile-link portfolio">
+            Portafolio
+          </a>
+          <a *ngIf="result.candidate_info.website" [href]="result.candidate_info.website" target="_blank" class="profile-link website">
+            Website
+          </a>
+        </div>
+      </div>
+
+      <!-- Resumen Ejecutivo Generado por IA (Preferido) -->
+      <div class="profile-section executive-summary" *ngIf="result.executive_summary">
+        <h4 class="profile-section-title">Resumen Ejecutivo del Candidato</h4>
+        <p class="profile-summary-executive">{{ result.executive_summary }}</p>
+        <span class="ai-badge">Generado por IA</span>
+      </div>
+
+      <!-- Resumen Original (Fallback si no hay resumen ejecutivo) -->
+      <div class="profile-section" *ngIf="!result.executive_summary && result.candidate_info.summary">
+        <h4 class="profile-section-title">Resumen Profesional</h4>
+        <p class="profile-summary">{{ result.candidate_info.summary }}</p>
+      </div>
+
+      <!-- Habilidades por Categoria -->
+      <div class="profile-section" *ngIf="result.candidate_info.skills_by_category && getSkillCategories().length > 0">
+        <h4 class="profile-section-title">Habilidades Tecnicas</h4>
+        <div class="skills-categories">
+          <div class="skill-category" *ngFor="let category of getSkillCategories()">
+            <h5 class="category-name">{{ category }}</h5>
+            <div class="skill-tags">
+              <ng-container *ngIf="Array.isArray(result.candidate_info.skills_by_category![category])">
+                <span class="skill-tag" *ngFor="let skill of result.candidate_info.skills_by_category![category]">
+                  {{ skill }}
+                </span>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiencia -->
+      <div class="profile-section" *ngIf="result.candidate_info.experience_details && result.candidate_info.experience_details.length > 0">
+        <h4 class="profile-section-title">Experiencia Laboral
+          <span *ngIf="result.candidate_info.experience_years" class="years-badge">
+            {{ result.candidate_info.experience_years }} anos
+          </span>
+        </h4>
+        <div class="experience-list">
+          <div class="experience-item" *ngFor="let exp of result.candidate_info.experience_details">
+            {{ exp }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Educacion -->
+      <div class="profile-section" *ngIf="result.candidate_info.education && result.candidate_info.education.length > 0">
+        <h4 class="profile-section-title">Educacion</h4>
+        <div class="education-list">
+          <div class="education-item" *ngFor="let edu of result.candidate_info.education">
+            {{ edu }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Idiomas y Certificaciones -->
+      <div class="profile-grid-section">
+        <div class="profile-section" *ngIf="result.candidate_info.languages && result.candidate_info.languages.length > 0">
+          <h4 class="profile-section-title">Idiomas</h4>
+          <div class="tags-list">
+            <span class="tag" *ngFor="let lang of result.candidate_info.languages">{{ lang }}</span>
+          </div>
+        </div>
+
+        <div class="profile-section" *ngIf="result.candidate_info.certifications && result.candidate_info.certifications.length > 0">
+          <h4 class="profile-section-title">Certificaciones</h4>
+          <div class="certification-list">
+            <div class="certification-item" *ngFor="let cert of result.candidate_info.certifications">
+              {{ cert }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="main-footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3 class="footer-title">IAgentek Talent Matcher</h3>
+      <p class="footer-text">
+        Sistema enterprise de analisis de CVs con IA avanzada, matching inteligente y seguridad blindada
+      </p>
+    </div>
+
+    <div class="footer-section">
+      <h4 class="footer-subtitle">Inteligencia Artificial</h4>
+      <ul class="footer-list">
+        <li>OpenAI GPT-4o Vision</li>
+        <li>OpenAI GPT-3.5-turbo</li>
+        <li>Text-Embedding-ada-002</li>
+        <li>Fuzzy Matching (RapidFuzz)</li>
+        <li>TF-IDF + Semantic Search</li>
+        <li>Taxonomy 1000+ terminos</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4 class="footer-subtitle">Backend & Database</h4>
+      <ul class="footer-list">
+        <li>Python 3.13 + FastAPI</li>
+        <li>Supabase (PostgreSQL + pgvector)</li>
+        <li>PyPDF2 + pdfplumber + Pillow</li>
+        <li>BeautifulSoup4 + aiohttp</li>
+        <li>GitHub API + URL Enrichment</li>
+        <li>Pydantic + httpx</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4 class="footer-subtitle">Frontend & UI</h4>
+      <ul class="footer-list">
+        <li>Angular 19 + TypeScript 5.7</li>
+        <li>Tailwind CSS + Forest DS</li>
+        <li>RxJS + Responsive Design</li>
+        <li>Glassmorphism + Apple Easing</li>
+        <li>Drag & Drop + Animations</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4 class="footer-subtitle">Contacto</h4>
+      <ul class="footer-list">
+        <li>azull.samael&#64;gmail.com</li>
+        <li><a href="https://iagentek.com/" target="_blank" rel="noopener">iagentek.com</a></li>
+        <li>Mexico</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 IAgentek. Todos los derechos reservados.</p>
+    <p class="footer-tech">Desarrollado por Samael Hernandez</p>
+  </div>
+</footer>
+
+<!-- Boton de Ayuda Flotante -->
+<button class="help-button" (click)="toggleHelp()" title="Como funciona?">
+  <span class="help-icon">{{ showHelpModal ? '&times;' : '?' }}</span>
+</button>
+
+<!-- Modal de Ayuda -->
+<div class="help-modal" *ngIf="showHelpModal" (click)="toggleHelp()">
+  <div class="help-modal-content" (click)="$event.stopPropagation()">
+    <button class="help-modal-close" (click)="toggleHelp()">&times;</button>
+
+    <h2 class="help-modal-title">
+      Como funciona IAgentek Talent Matcher?
+    </h2>
+
+    <div class="help-modal-body">
+      <div class="help-step">
+        <span class="help-step-number">1</span>
+        <div class="help-step-content">
+          <h3>Proporciona el CV</h3>
+          <p>Sube un archivo PDF o pega el texto del curriculum del candidato. Incluye experiencia, habilidades y educacion.</p>
+        </div>
+      </div>
+
+      <div class="help-step">
+        <span class="help-step-number">2</span>
+        <div class="help-step-content">
+          <h3>Describe la Vacante</h3>
+          <p>Pega la descripcion completa del puesto: requisitos, experiencia necesaria, habilidades tecnicas y responsabilidades.</p>
+        </div>
+      </div>
+
+      <div class="help-step">
+        <span class="help-step-number">3</span>
+        <div class="help-step-content">
+          <h3>Analisis con IA</h3>
+          <p>Nuestra IA analiza ambos documentos usando GPT-4o Vision (para imagenes), GPT-3.5 (para texto) y vectores semanticos para calcular la compatibilidad.</p>
+        </div>
+      </div>
+
+      <div class="help-step">
+        <span class="help-step-number">4</span>
+        <div class="help-step-content">
+          <h3>Obten Resultados</h3>
+          <p>Recibe un score de compatibilidad (0-100%), analisis detallado y recomendaciones personalizadas por IA.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-modal-footer">
+      <h3>Metodos de Analisis</h3>
+      <ul class="help-features">
+        <li><strong>GPT-4o Vision:</strong> Detecta tecnologias en imagenes y logos del CV</li>
+        <li><strong>Embeddings:</strong> Analisis semantico profundo con vectores</li>
+        <li><strong>Fuzzy Matching:</strong> Coincidencia flexible de habilidades similares</li>
+        <li><strong>TF-IDF:</strong> Ponderacion inteligente por importancia</li>
+      </ul>
+
+      <button class="help-modal-button" (click)="toggleHelp()">
+        Entendido
+      </button>
+    </div>
+  </div>
+</div>

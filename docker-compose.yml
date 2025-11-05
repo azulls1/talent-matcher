@@ -1,0 +1,143 @@
+# IMPORTANT: Do not hardcode secrets in this file.
+# Use a .env file or Docker secrets to provide sensitive values.
+# Required environment variables: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY,
+# DATABASE_URL, OPENAI_API_KEY, API_KEY, ALLOWED_ORIGINS
+
+version: "3.7"
+
+services:
+
+## --------------------------- IAGENTEK TALENT MATCHER --------------------------- ##
+
+  backend:
+    image: iagentek/talent-matcher-backend:latest ## Backend API de Talent Matcher
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    networks:
+      - iagenteknet ## Nome da rede interna
+
+    environment:
+    ## Supabase Configuration
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - STORAGE_BUCKET_NAME=${STORAGE_BUCKET_NAME:-TalentMatcher_cvs}
+
+    ## OpenAI Configuration
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+    ## Redis Configuration
+      - REDIS_URL=redis://redis:6379/0
+
+    ## Application Configuration
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+      - PORT=${PORT:-8000}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://talent-matcher.iagentek.com.mx}
+      - MAX_FILE_SIZE_MB=${MAX_FILE_SIZE_MB:-10}
+
+    ## Security
+      - API_KEY=${API_KEY}
+      - RATE_LIMIT=${RATE_LIMIT:-10/minute}
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2048M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.iagentek-backend.rule=Host(`apitalent-matcher.iagentek.com.mx`) ## URL del Backend API
+        - traefik.http.routers.iagentek-backend.entrypoints=websecure
+        - traefik.http.routers.iagentek-backend.priority=1
+        - traefik.http.routers.iagentek-backend.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.iagentek-backend.service=iagentek-backend
+        - traefik.http.services.iagentek-backend.loadbalancer.server.port=8000
+        - traefik.http.services.iagentek-backend.loadbalancer.passHostHeader=true
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolallowmethods=GET,POST,PUT,DELETE,OPTIONS
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=${ALLOWED_ORIGINS:-https://talent-matcher.iagentek.com.mx}
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolmaxage=100
+        - traefik.http.middlewares.iagentek-cors.headers.addvaryheader=true
+        - traefik.http.routers.iagentek-backend.middlewares=iagentek-cors@docker
+
+  frontend:
+    image: iagentek/talent-matcher-frontend:latest ## Frontend de Talent Matcher
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    networks:
+      - iagenteknet
+
+    depends_on:
+      - backend
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.iagentek-frontend.rule=Host(`talent-matcher.iagentek.com.mx`) ## URL del Frontend
+        - traefik.http.routers.iagentek-frontend.entrypoints=websecure
+        - traefik.http.routers.iagentek-frontend.priority=1
+        - traefik.http.routers.iagentek-frontend.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.iagentek-frontend.service=iagentek-frontend
+        - traefik.http.services.iagentek-frontend.loadbalancer.server.port=80
+        - traefik.http.services.iagentek-frontend.loadbalancer.passHostHeader=true
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - iagenteknet
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+
+## --------------------------- IAGENTEK TALENT MATCHER --------------------------- ##
+
+volumes:
+  redis-data:
+    driver: local
+
+networks:
+  iagenteknet: ## Nome da rede interna
+    external: true
+    name: iagenteknet ## Nome da rede interna

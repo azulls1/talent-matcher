@@ -1,0 +1,134 @@
+# ===================================================================
+# .gitignore - IAgentek Talent Matcher
+# ===================================================================
+
+# ===== Archivos de Entorno y Credenciales =====
+.env
+.env.local
+.env.*.local
+*.env
+*_KEY.txt
+*_API_KEY.txt
+CONFIGURACION_*.txt
+CREDENCIALES.txt
+CREDENCIALES.md
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+*.egg
+*.egg-info/
+dist/
+build/
+wheels/
+pip-wheel-metadata/
+
+# ===== Node.js / Angular =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# ===== Angular Build =====
+/dist/
+/tmp/
+/out-tsc/
+/frontend/dist/
+/frontend/.angular/
+.angular/
+
+# ===== IDEs y Editores =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Tests =====
+coverage/
+*.cover
+.hypothesis/
+.pytest_cache/
+*.test.js
+test_*.py
+*_test.py
+
+# ===== Database =====
+*.db
+*.sqlite3
+*.sql~
+
+# ===== Archivos Temporales =====
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# ===== PDFs de Prueba =====
+*.pdf
+!README.pdf
+
+# ===== Archivos de Despliegue =====
+deploy-hostinger/
+.railway/
+
+# ===== Documentación Temporal =====
+SITUACION_ACTUAL.md
+PRUEBA_*.txt
+TEST_*.txt
+
+# ===== OS Específico =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== Certificados y Claves =====
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+
+# ===== Configuraciones Locales =====
+local_settings.py
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===== Jupyter Notebooks =====
+.ipynb_checkpoints/
+*.ipynb
+
+# ===== Docker =====
+docker-compose.override.yml
+
+# ===== Backups =====
+*.bak
+*.backup
+*.old
+

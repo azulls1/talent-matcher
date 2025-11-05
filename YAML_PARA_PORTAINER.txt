@@ -1,0 +1,64 @@
+version: "3.7"
+
+services:
+
+## --------------------------- IAGENTEK TALENT MATCHER --------------------------- ##
+
+  backend:
+    image: iagentek/talent-matcher-backend:latest ## Backend API de Talent Matcher
+    
+    networks:
+      - iagenteknet ## Nome da rede interna
+    
+    environment:
+    ## 🔐 Supabase Configuration
+      - SUPABASE_URL=https://iagenteksupabase.iagentek.com.mx
+      - SUPABASE_ANON_KEY=YOUR_SUPABASE_KEY_HERE
+      - SUPABASE_SERVICE_KEY=YOUR_SUPABASE_KEY_HERE
+      - DATABASE_URL=postgresql://postgres:YOUR_DB_PASSWORD@iagenteksupabase.iagentek.com.mx:5432/postgres
+      - STORAGE_BUCKET_NAME=TalentMatcher_cvs
+    
+    ## 🤖 OpenAI Configuration
+      - OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
+    
+    ## ⚙️ Application Configuration
+      - ENVIRONMENT=production
+      - PORT=8000
+      - ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
+      - MAX_FILE_SIZE_MB=10
+    
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      resources:
+        limits:
+          cpus: "2"
+          memory: 2048M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.iagentek-backend.rule=Host(`api.talentmatcher.iagentek.com.mx`)
+        - traefik.http.routers.iagentek-backend.entrypoints=websecure
+        - traefik.http.routers.iagentek-backend.priority=1
+        - traefik.http.routers.iagentek-backend.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.iagentek-backend.service=iagentek-backend
+        - traefik.http.services.iagentek-backend.loadbalancer.server.port=8000
+        - traefik.http.services.iagentek-backend.loadbalancer.passHostHeader=true
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolallowmethods=GET,POST,PUT,DELETE,OPTIONS
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=https://talentmatcher.iagentek.com.mx
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolmaxage=100
+        - traefik.http.middlewares.iagentek-cors.headers.addvaryheader=true
+        - traefik.http.routers.iagentek-backend.middlewares=iagentek-cors@docker
+
+## --------------------------- IAGENTEK TALENT MATCHER --------------------------- ##
+
+networks:
+  iagenteknet:
+    external: true
+    name: iagenteknet
+

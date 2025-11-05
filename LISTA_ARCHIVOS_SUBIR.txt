@@ -1,0 +1,64 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║  📦 ARCHIVOS A SUBIR A HOSTINGER                                    ║
+║  Destino: /public_html/                                             ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════
+  DESDE: frontend\dist\frontend\browser\
+═══════════════════════════════════════════════════════════════════════
+
+  ☑️ favicon.ico               (15 KB)
+  ☑️ index.html                (23 KB)
+  ☑️ main-M7R42UYM.js          (300 KB)
+  ☑️ polyfills-B6TNHZQ6.js     (34 KB)
+  ☑️ styles-PNPXICCC.css       (237 KB)
+
+
+═══════════════════════════════════════════════════════════════════════
+  DESDE: frontend\
+═══════════════════════════════════════════════════════════════════════
+
+  ☑️ .htaccess                 (3.5 KB)  ← ¡CRÍTICO!
+
+
+═══════════════════════════════════════════════════════════════════════
+  RESULTADO EN /public_html/
+═══════════════════════════════════════════════════════════════════════
+
+  /public_html/
+  ├── .htaccess                ← De frontend\
+  ├── favicon.ico              ← De dist\browser\
+  ├── index.html               ← De dist\browser\
+  ├── main-M7R42UYM.js         ← De dist\browser\
+  ├── polyfills-B6TNHZQ6.js    ← De dist\browser\
+  └── styles-PNPXICCC.css      ← De dist\browser\
+
+
+═══════════════════════════════════════════════════════════════════════
+  TOTAL: 6 archivos (589 KB)
+═══════════════════════════════════════════════════════════════════════
+
+
+🎯 PASOS PARA SUBIR:
+
+  1. Administrador de archivos de Hostinger
+  2. Ve a /public_html/
+  3. Elimina todo lo que haya
+  4. Sube los 5 archivos de: frontend\dist\frontend\browser\
+  5. Sube el .htaccess de: frontend\
+  6. ¡Listo!
+
+
+⚠️  IMPORTANTE:
+    El .htaccess NO está en dist/ porque no es parte del build.
+    Es un archivo de configuración del servidor.
+    Está en la carpeta frontend\ (raíz del proyecto frontend).
+
+
+💡 TIP:
+    Puedes copiar todos los archivos a una carpeta temporal
+    para subirlos todos juntos más fácil.
+

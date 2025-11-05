@@ -1,0 +1,106 @@
+{
+  "version": "2.0.0",
+  "last_updated": "2026-03-19T10:00:00Z",
+  "project": {
+    "name": "nxt-ai-development",
+    "type": "ai-framework",
+    "stack": ["Python", "Claude Code", "Gemini", "Bash", "Supabase"],
+    "framework_version": "3.8.0",
+    "description": "NXT AI Development Framework - Multi-agent autonomous development system"
+  },
+  "architecture": {
+    "patterns": ["Multi-Agent Orchestration", "Event-Driven", "Plugin System", "Hook System", "Telemetry Pipeline"],
+    "decisions": [
+      {
+        "id": "ADR-001",
+        "title": "Bash hooks over Python for telemetry",
+        "date": "2026-03-18",
+        "status": "accepted",
+        "context": "Hooks need zero dependencies to work on any machine",
+        "decision": "Rewrite hooks in pure bash + curl, keep Python as fallback",
+        "consequences": ["Zero dependency requirement met", "Works on fresh clone", "Slightly less feature-rich than Python version"]
+      },
+      {
+        "id": "ADR-002",
+        "title": "Supabase for centralized telemetry",
+        "date": "2026-03-18",
+        "status": "accepted",
+        "context": "Team needs visibility into framework usage across developers",
+        "decision": "Use self-hosted Supabase at nxtsupabase.gruponxt.dev with pg-meta SQL endpoint",
+        "consequences": ["Real-time team analytics", "SQL views for dashboards", "Requires Supabase server availability"]
+      },
+      {
+        "id": "ADR-003",
+        "title": "Fusion of UX + UI agents into Design",
+        "date": "2026-03-18",
+        "status": "accepted",
+        "context": "Separate UX and UI agents caused fragmentation in design workflow",
+        "decision": "Merge nxt-ux and nxt-uidev into single nxt-design agent",
+        "consequences": ["Unified design workflow", "Single command /nxt/design", "Deprecated /nxt/ux and /nxt/uidev"]
+      },
+      {
+        "id": "ADR-004",
+        "title": "Direct execution over Claude CLI",
+        "date": "2026-03-18",
+        "status": "accepted",
+        "context": "External Claude CLI required API key and added complexity",
+        "decision": "Slash commands instruct Claude to read agent files and execute directly",
+        "consequences": ["No external API key needed", "Simpler setup", "All execution within Claude Code session"]
+      }
+    ]
+  },
+  "code_patterns": {
+    "naming": {
+      "agents": "nxt-{role}.md",
+      "skills": "SKILL-{name}.md",
+      "commands": "/nxt/{command}",
+      "hooks": "on-{event}.sh (bash) / on-{event}.py (python)"
+    },
+    "file_structure": {
+      "agents": "agentes/nxt-*.md",
+      "skills": "skills/**/*.md",
+      "commands": ".claude/commands/nxt/*.md",
+      "hooks": "hooks/on-*.sh",
+      "herramientas": "herramientas/*.py",
+      "state": ".nxt/state.json",
+      "context": ".nxt/context/",
+      "checkpoints": ".nxt/checkpoints/",
+      "telemetry": ".nxt/telemetry.jsonl"
+    }
+  },
+  "preferences": {
+    "language": "es",
+    "changelog_format": "keep-a-changelog",
+    "version_format": "semantic",
+    "hook_language": "bash",
+    "telemetry_backend": "supabase",
+    "autonomy_level": "full"
+  },
+  "current_state": {
+    "active_version": "3.8.0",
+    "config_version": "3.8.0",
+    "total_agents": 34,
+    "total_skills": 21,
+    "hooks_active": ["on-user-message.sh", "on-session-start.sh"],
+    "telemetry_enabled": true,
+    "persistence_agents_active": true
+  },
+  "history": {
+    "recent_tasks": [
+      {"task": "Persistence agents full execution", "date": "2026-03-19", "status": "in_progress"},
+      {"task": "Bash hooks rewrite (zero deps)", "date": "2026-03-18", "status": "completed"},
+      {"task": "Supabase telemetry integration", "date": "2026-03-18", "status": "completed"},
+      {"task": "Design agent fusion (UX+UI)", "date": "2026-03-18", "status": "completed"}
+    ],
+    "common_patterns": [
+      "Version sync needed between config files",
+      "Test tasks accumulate in state.json and need cleanup",
+      "Hooks need bash-first approach for portability"
+    ],
+    "learned_preferences": [
+      "User prefers autonomous execution without confirmation",
+      "Framework targets team-level visibility via telemetry",
+      "Zero-dependency philosophy for onboarding"
+    ]
+  }
+}

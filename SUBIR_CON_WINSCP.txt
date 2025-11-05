@@ -1,0 +1,71 @@
+# ===================================================================
+# CÓMO SUBIR EL BACKEND AL VPS USANDO WinSCP
+# ===================================================================
+
+# -------------------------
+# 1. DESCARGAR WinSCP
+# -------------------------
+https://winscp.net/eng/download.php
+
+
+# -------------------------
+# 2. CONFIGURAR LA CONEXIÓN
+# -------------------------
+File Protocol: SFTP
+Host name: [IP de tu VPS]
+Port: 22
+User name: root
+Password: [tu contraseña SSH]
+
+
+# -------------------------
+# 3. CONECTAR
+# -------------------------
+Click en "Login"
+Acepta el certificado (primera vez)
+
+
+# -------------------------
+# 4. NAVEGAR EN EL SERVIDOR
+# -------------------------
+Panel derecho (servidor remoto):
+  - Navega a: /root/
+  - Crea carpeta: iagentek-talent-matcher
+  - Entra a: /root/iagentek-talent-matcher/
+
+
+# -------------------------
+# 5. SUBIR LA CARPETA BACKEND
+# -------------------------
+Panel izquierdo (tu PC):
+  - Navega a: C:\Users\azull\OneDrive\Desktop\IAGENTEK TALENT MATCHER\
+
+Panel derecho (servidor):
+  - Debes estar en: /root/iagentek-talent-matcher/
+
+Arrastra la carpeta "backend" desde el panel izquierdo al derecho
+
+
+# -------------------------
+# 6. ESPERAR A QUE TERMINE
+# -------------------------
+Verás una barra de progreso
+Espera a que todos los archivos se suban (2-5 minutos)
+
+
+# -------------------------
+# 7. VERIFICAR
+# -------------------------
+En el panel derecho (servidor) deberías ver:
+/root/iagentek-talent-matcher/
+  └── backend/
+      ├── Dockerfile
+      ├── requirements.txt
+      ├── app/
+      └── database/
+
+
+# ===================================================================
+# LISTO - AHORA CONTINÚA CON LOS COMANDOS EN PUTTY
+# ===================================================================
+

@@ -1,0 +1,181 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   🚀 DESPLEGAR BACKEND EN PORTAINER - RESUMEN VISUAL                ║
+║   IAgentek Talent Matcher                                           ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 📋 NOMBRES A USAR                                                    │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Stack name:        talent-matcher
+   Container name:    iagentek-backend
+   Network:           traefik_default
+   Domain:            api.talentmatcher.iagentek.com.mx
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 1: ABRIR PORTAINER                                              │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. https://iagentekportainer.iagentek.com.mx
+   2. Usuario: admin
+   3. Password: iagentek_123
+   4. Environment: primary
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 2: CREAR STACK                                                  │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Stacks → "+ Add stack"
+   2. Name: talent-matcher
+   3. Build method: 🔘 Web editor
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 3: PEGAR DOCKER-COMPOSE.YML                                     │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Abre: docker-compose.yml
+   Copia TODO el contenido
+   Pega en el editor Web de Portainer
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 4: PEGAR VARIABLES DE ENTORNO                                   │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Scroll → "Environment variables"
+   2. Click: "Advanced mode"
+   3. Abre: ENV_PRODUCCION_LISTO.txt
+   4. Copia TODO
+   5. Pega en el cuadro de texto
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 5: DESPLEGAR                                                     │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. Scroll hasta el final
+   2. Click: "Deploy the stack"
+   3. Esperar 3-5 minutos
+   4. Status: ✅ Running (verde)
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 6: VERIFICAR                                                     │
+└──────────────────────────────────────────────────────────────────────┘
+
+   API:
+   → https://api.talentmatcher.iagentek.com.mx/
+   → Debe mostrar: {"message": "IAgentek Talent Matcher API"...}
+
+   Portainer:
+   → Stacks → talent-matcher
+   → Status: ✅ Running
+   → Health: ✅ Healthy
+
+   Logs:
+   → Containers → iagentek-backend → Logs
+   → Sin errores rojos
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ PASO 7: PROBAR DESDE FRONTEND                                        │
+└──────────────────────────────────────────────────────────────────────┘
+
+   1. https://talentmatcher.iagentek.com.mx/
+   2. Subir CV
+   3. Pegar descripción de vacante
+   4. "Analizar Afinidad"
+   5. Ver resultados completos
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ ✅ CHECKLIST RÁPIDO                                                  │
+└──────────────────────────────────────────────────────────────────────┘
+
+   ☐ Stack creado: talent-matcher
+   ☐ docker-compose.yml pegado
+   ☐ Variables de entorno configuradas
+   ☐ Deploy exitoso
+   ☐ Status: Running
+   ☐ API responde en /
+   ☐ Frontend conecta con backend
+   ☐ Análisis funciona
+   ☐ Datos se guardan en Supabase
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 🔧 TROUBLESHOOTING RÁPIDO                                            │
+└──────────────────────────────────────────────────────────────────────┘
+
+   ❌ Error 502:
+      → Reiniciar stack: Stop → Start
+
+   ❌ Error CORS:
+      → Verificar ALLOWED_ORIGINS en variables
+      → Debe ser: https://talentmatcher.iagentek.com.mx
+
+   ❌ Build failed:
+      → Ver logs del build en Portainer
+      → Buscar líneas ERROR en rojo
+
+   ❌ Health check failing:
+      → Ver logs del contenedor
+      → Verificar puerto 8000
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 📂 ARCHIVOS NECESARIOS                                               │
+└──────────────────────────────────────────────────────────────────────┘
+
+   📄 docker-compose.yml
+      → Configuración del stack
+      → Ya actualizado con tu dominio
+
+   📄 ENV_PRODUCCION_LISTO.txt
+      → Variables de entorno
+      → Con tus credenciales reales
+
+   📖 GUIA_COMPLETA_PORTAINER.md
+      → Guía paso a paso detallada
+      → Con troubleshooting completo
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ 🎯 RESULTADO ESPERADO                                                │
+└──────────────────────────────────────────────────────────────────────┘
+
+   ✅ Frontend:  https://talentmatcher.iagentek.com.mx
+   ✅ Backend:   https://api.talentmatcher.iagentek.com.mx
+   ✅ Database:  Supabase en VPS
+   ✅ IA:        OpenAI GPT-4o + GPT-3.5
+   ✅ Sistema:   100% funcional
+
+
+┌──────────────────────────────────────────────────────────────────────┐
+│ ⏰ TIEMPO TOTAL                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+   Configuración: 2 minutos
+   Deploy:        3-5 minutos
+   Verificación:  2 minutos
+   ─────────────────────────
+   Total:         10-15 minutos
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   💡 CONSEJO:                                                        ║
+║   Ten abierta la GUIA_COMPLETA_PORTAINER.md                         ║
+║   mientras sigues estos pasos                                       ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+
+🚀 ¡A PRODUCCIÓN!
+

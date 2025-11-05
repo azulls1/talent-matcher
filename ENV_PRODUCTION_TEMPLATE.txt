@@ -1,0 +1,88 @@
+# ===================================================================
+# VARIABLES DE ENTORNO - PRODUCCIÓN
+# IAgentek Talent Matcher - Backend
+# ===================================================================
+
+# ===== Supabase =====
+SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY=YOUR_SUPABASE_KEY_HERE
+SUPABASE_SERVICE_KEY=YOUR_SUPABASE_KEY_HERE
+DATABASE_URL=postgresql://postgres:[TU_PASSWORD]@db.tu-proyecto.supabase.co:5432/postgres
+STORAGE_BUCKET_NAME=TalentMatcher_cvs
+
+# ===== OpenAI =====
+OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE...
+
+# ===== Configuración =====
+ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
+ENVIRONMENT=production
+PORT=8000
+MAX_FILE_SIZE_MB=10
+
+# ===================================================================
+# CÓMO OBTENER TUS CREDENCIALES:
+# ===================================================================
+#
+# 1️⃣ SUPABASE:
+#    → Abre: https://app.supabase.com/
+#    → Settings → API:
+#      • Copia Project URL
+#      • Copia anon/public key
+#      • Copia service_role key
+#    
+#    → Settings → Database:
+#      • Copia tu Password de Postgres
+#      • Construye la DATABASE_URL con ese password
+#
+# 2️⃣ OPENAI:
+#    → Abre: https://platform.openai.com/api-keys
+#    → Crea o copia tu API Key
+#    → Empieza con "sk-proj-YOUR_OPENAI_API_KEY_HERE..."
+#    → Verifica que tengas créditos ($5+ recomendado)
+#
+# ===================================================================
+# REEMPLAZA ESTOS VALORES:
+# ===================================================================
+#
+# SUPABASE_URL:
+#   Cambia: https://tu-proyecto.supabase.co
+#   Por: Tu URL real de Supabase
+#
+# SUPABASE_ANON_KEY:
+#   Cambia: eyJhbGciOi...
+#   Por: Tu anon key completa (muy larga)
+#
+# SUPABASE_SERVICE_KEY:
+#   Cambia: eyJhbGciOi...
+#   Por: Tu service_role key completa (muy larga)
+#
+# DATABASE_URL:
+#   Cambia: [TU_PASSWORD]
+#   Por: Tu password de Postgres
+#   Cambia: tu-proyecto.supabase.co
+#   Por: Tu proyecto real
+#
+# OPENAI_API_KEY:
+#   Cambia: sk-proj-YOUR_OPENAI_API_KEY_HERE...
+#   Por: Tu API key real completa
+#
+# ===================================================================
+# USO EN PORTAINER:
+# ===================================================================
+#
+# 1. Copia TODO este archivo (con tus valores reales)
+# 2. En Portainer → Add Stack
+# 3. Environment variables → Advanced mode
+# 4. Pega el contenido
+# 5. Deploy!
+#
+# ===================================================================
+# ⚠️ IMPORTANTE:
+# ===================================================================
+#
+# • NO compartas este archivo con tus credenciales reales
+# • Guárdalo en un lugar seguro
+# • Verifica que ALLOWED_ORIGINS tenga tu dominio correcto
+# • El dominio NO debe terminar en "/"
+#
+# ===================================================================
