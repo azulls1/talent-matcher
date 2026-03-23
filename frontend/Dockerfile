@@ -12,10 +12,11 @@ LABEL version="1.0.0"
 WORKDIR /app
 
 # Copy package files first for layer caching
-COPY package.json package-lock.json ./
+COPY package.json ./
+COPY package-lock.json* ./
 
-# Install dependencies (ci for reproducible builds)
-RUN npm ci
+# Install dependencies
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
 # Copy source code
 COPY . .

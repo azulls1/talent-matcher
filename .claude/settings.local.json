@@ -118,7 +118,8 @@
       "Bash(do sed:*)",
       "Bash(echo \"Cleaned: $f\")",
       "Bash(echo \"Cleaned JWT: $f\")",
-      "Bash(echo \"Cleaned pwd: $f\")"
+      "Bash(echo \"Cleaned pwd: $f\")",
+      "Bash(ssh:*)"
     ],
     "deny": [],
     "ask": []
