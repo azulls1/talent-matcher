@@ -96,7 +96,7 @@ ENVIRONMENT=production
 ALLOWED_ORIGINS=https://tu-dominio.com,https://www.tu-dominio.com
 
 # ===== RAILWAY =====
-PORT=8000
+PORT=8100
 ```
 
 ### **Paso 5: Configurar el Dockerfile**

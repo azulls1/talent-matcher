@@ -152,7 +152,7 @@ npm install
 
 # Iniciar servidor de desarrollo
 npm start
-# Disponible en: http://localhost:4200
+# Disponible en: http://localhost:4300
 ```
 
 ---
@@ -182,12 +182,12 @@ ENVIRONMENT=development
 # Backend
 cd backend
 python -m app.main
-# Debe iniciar sin errores en puerto 8000
+# Debe iniciar sin errores en puerto 8100
 
 # Frontend
 cd frontend
 npm start
-# Debe abrir navegador en http://localhost:4200
+# Debe abrir navegador en http://localhost:4300
 ```
 
 ---
@@ -275,7 +275,7 @@ Ver **`DESPLIEGUE.md`** para instrucciones detalladas.
 
 ## 🎯 **USO**
 
-1. **Abrir aplicación**: http://localhost:4200
+1. **Abrir aplicación**: http://localhost:4300
 2. **Subir CV** (PDF) con drag & drop o selector
 3. **Pegar descripción de vacante** en el textarea
 4. **Calcular Afinidad** y ver resultados:
@@ -310,7 +310,7 @@ Para dudas o problemas:
 ## ✅ **CHECKLIST DE VERIFICACIÓN**
 
 - [ ] Base de datos configurada (6 scripts SQL ejecutados)
-- [ ] Backend corriendo sin errores (puerto 8000)
+- [ ] Backend corriendo sin errores (puerto 8100)
 - [ ] Frontend corriendo sin errores (puerto 4200)
 - [ ] OpenAI API Key válida y configurada
 - [ ] Supabase URL y Service Role Key configuradas

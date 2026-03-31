@@ -118,7 +118,7 @@ services:
     
     ## ⚙️ Application Configuration
       - ENVIRONMENT=production
-      - PORT=8000
+      - PORT=8100
       - ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
       - MAX_FILE_SIZE_MB=10
     
@@ -142,7 +142,7 @@ services:
         - traefik.http.routers.iagentek-backend.priority=1
         - traefik.http.routers.iagentek-backend.tls.certresolver=letsencryptresolver
         - traefik.http.routers.iagentek-backend.service=iagentek-backend
-        - traefik.http.services.iagentek-backend.loadbalancer.server.port=8000
+        - traefik.http.services.iagentek-backend.loadbalancer.server.port=8100
         - traefik.http.services.iagentek-backend.loadbalancer.passHostHeader=true
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolallowmethods=GET,POST,PUT,DELETE,OPTIONS
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=https://talentmatcher.iagentek.com.mx

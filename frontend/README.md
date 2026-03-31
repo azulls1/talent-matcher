@@ -32,7 +32,7 @@ npm install
 ## 🛠️ Desarrollo
 
 ```bash
-# Servidor de desarrollo (http://localhost:4200)
+# Servidor de desarrollo (http://localhost:4300)
 npm run start
 
 # Formatear código con Prettier

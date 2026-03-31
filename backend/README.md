@@ -67,8 +67,8 @@ SUPABASE_SERVICE_KEY=tu_service_key
 OPENAI_API_KEY=sk-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 DATABASE_URL=postgresql://postgres:password@host:5432/postgres
 ENVIRONMENT=development
-PORT=8000
-ALLOWED_ORIGINS=http://localhost:4200
+PORT=8100
+ALLOWED_ORIGINS=http://localhost:4300
 ```
 
 ### 3️⃣ Configurar Base de Datos
@@ -88,7 +88,7 @@ Luego crea el bucket "TalentMatcher_cvs" en Supabase Storage manualmente.
 
 ```bash
 # Desarrollo (con hot reload)
-python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8100
 
 # O directamente:
 python app/main.py

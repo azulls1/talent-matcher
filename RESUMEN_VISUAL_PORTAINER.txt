@@ -126,7 +126,7 @@
 
    ❌ Health check failing:
       → Ver logs del contenedor
-      → Verificar puerto 8000
+      → Verificar puerto 8100
 
 
 ┌──────────────────────────────────────────────────────────────────────┐

@@ -145,7 +145,7 @@ npm start
 
 ### **URLs**:
 - Backend: `http://localhost:8000`
-- Frontend: `http://localhost:4200`
+- Frontend: `http://localhost:4300`
 - API Docs: `http://localhost:8000/docs`
 
 ---

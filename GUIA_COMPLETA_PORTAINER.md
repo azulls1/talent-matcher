@@ -121,7 +121,7 @@ services:
       - "traefik.http.routers.iagentek-backend.rule=Host(`api.talentmatcher.iagentek.com.mx`)"
       - "traefik.http.routers.iagentek-backend.entrypoints=websecure"
       - "traefik.http.routers.iagentek-backend.tls.certresolver=letsencrypt"
-      - "traefik.http.services.iagentek-backend.loadbalancer.server.port=8000"
+      - "traefik.http.services.iagentek-backend.loadbalancer.server.port=8100"
       - "traefik.http.middlewares.iagentek-cors.headers.accesscontrolallowmethods=GET,POST,OPTIONS"
       - "traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=${ALLOWED_ORIGINS}"
       - "traefik.http.middlewares.iagentek-cors.headers.accesscontrolmaxage=100"
@@ -186,7 +186,7 @@ STORAGE_BUCKET_NAME=TalentMatcher_cvs
 OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
 ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 MAX_FILE_SIZE_MB=10
 ```
 
@@ -507,7 +507,7 @@ docker network create traefik_default
 
 2. Busca errores al iniciar la aplicación
 
-3. Verifica que el puerto 8000 esté libre:
+3. Verifica que el puerto 8100 esté libre:
    docker ps | grep 8000
 
 4. Si hay otro servicio en 8000, cámbialo en docker-compose.yml

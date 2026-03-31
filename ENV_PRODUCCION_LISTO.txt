@@ -17,6 +17,6 @@ OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
 # ===== Configuración =====
 ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 MAX_FILE_SIZE_MB=10
 

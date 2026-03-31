@@ -335,7 +335,7 @@ docker stats [container-name]
 │                                                          │
 │ # Entorno                                               │
 │ ENVIRONMENT=production                                   │
-│ PORT=8000                                               │
+│ PORT=8100                                               │
 │                                                          │
 │ # Supabase (si usas)                                    │
 │ SUPABASE_URL=https://iagenteksupabase.iagentek.com.mx  │
@@ -376,7 +376,7 @@ services:
     
     environment:
       - ENVIRONMENT=production
-      - PORT=8000
+      - PORT=8100
       # Agrega tus variables aquí
     
     labels:
@@ -384,7 +384,7 @@ services:
       - traefik.http.routers.mi-proyecto.rule=Host(`api.miproyecto.iagentek.com.mx`)
       - traefik.http.routers.mi-proyecto.entrypoints=websecure
       - traefik.http.routers.mi-proyecto.tls.certresolver=letsencryptresolver
-      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8000
+      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8100
       - traefik.http.middlewares.mi-proyecto-cors.headers.accesscontrolalloworiginlist=https://miproyecto.iagentek.com.mx
       - traefik.http.routers.mi-proyecto.middlewares=mi-proyecto-cors@docker
     
@@ -850,7 +850,7 @@ services:
     environment:
       # ⚠️ REEMPLAZA ESTOS VALORES CON LOS TUYOS
       - ENVIRONMENT=production
-      - PORT=8000
+      - PORT=8100
       - DATABASE_URL=postgresql://user:pass@host:5432/dbname
       # Agrega todas tus variables aquí
     
@@ -860,7 +860,7 @@ services:
       - traefik.http.routers.mi-proyecto.rule=Host(`api.miproyecto.com`)
       - traefik.http.routers.mi-proyecto.entrypoints=websecure
       - traefik.http.routers.mi-proyecto.tls.certresolver=letsencryptresolver
-      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8000
+      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8100
       
       # CORS (si tu frontend está en otro dominio)
       - traefik.http.middlewares.mi-proyecto-cors.headers.accesscontrolallowmethods=GET,POST,PUT,DELETE,OPTIONS
@@ -917,7 +917,7 @@ networks:
    ```yaml
    - PORT=3000  # Node.js común
    - PORT=5000  # Flask común
-   - PORT=8000  # FastAPI común
+   - PORT=8100  # FastAPI común
    ```
 
 4. **Labels de Traefik:**
@@ -927,7 +927,7 @@ networks:
    #                                                    ↑
    #                                    Tu subdominio configurado en DNS
    
-   - traefik.http.services.mi-proyecto.loadbalancer.server.port=8000
+   - traefik.http.services.mi-proyecto.loadbalancer.server.port=8100
    #                                                                    ↑
    #                                          Puerto interno de tu app
    ```
@@ -980,7 +980,7 @@ API_KEY_TU_SERVICIO=tu_api_key_aqui
 
 # Configuración App
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 ALLOWED_ORIGINS=https://tudominio.com
 
 # Otras variables específicas de tu proyecto
@@ -1002,7 +1002,7 @@ OPENAI_API_KEY=sk-...
 SUPABASE_URL=https://...
 SUPABASE_KEY=eyJ...
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 ALLOWED_ORIGINS=https://tudominio.com
 ```
 
@@ -1162,7 +1162,7 @@ docker service ls | grep traefik
    Portainer → Stacks → mi-proyecto-api → Status
 
 2. Verifica el puerto en docker-compose.yml:
-   - traefik.http.services.mi-proyecto.loadbalancer.server.port=8000
+   - traefik.http.services.mi-proyecto.loadbalancer.server.port=8100
    - Debe coincidir con el puerto interno de tu app
 
 3. Verifica logs:
@@ -1362,13 +1362,13 @@ services:
       - traefik_default
     environment:
       - ENVIRONMENT=production
-      - PORT=8000
+      - PORT=8100
     labels:
       - traefik.enable=true
       - traefik.http.routers.mi-proyecto.rule=Host(`api.miproyecto.com`)
       - traefik.http.routers.mi-proyecto.entrypoints=websecure
       - traefik.http.routers.mi-proyecto.tls.certresolver=letsencryptresolver
-      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8000
+      - traefik.http.services.mi-proyecto.loadbalancer.server.port=8100
 
 networks:
   traefik_default:
@@ -1450,7 +1450,7 @@ services:
     container_name: blog-api-backend
     labels:
       - traefik.http.routers.blog-api.rule=Host(`api.miblog.com`)
-      - traefik.http.services.blog-api.loadbalancer.server.port=8000
+      - traefik.http.services.blog-api.loadbalancer.server.port=8100
 ```
 
 ### **Paso 6 - Variables:**
@@ -1458,7 +1458,7 @@ services:
 DATABASE_URL=postgresql://...
 JWT_SECRET=tu_secret
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 ```
 
 ### **Resultado:**
@@ -1603,7 +1603,7 @@ labels:
   - traefik.http.routers.[nombre].rule=Host(`api.[proyecto].com`)
   - traefik.http.routers.[nombre].entrypoints=websecure
   - traefik.http.routers.[nombre].tls.certresolver=letsencryptresolver
-  - traefik.http.services.[nombre].loadbalancer.server.port=8000
+  - traefik.http.services.[nombre].loadbalancer.server.port=8100
 ```
 
 ### **📊 RECURSOS TÍPICOS:**

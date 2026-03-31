@@ -167,7 +167,7 @@ Documentación completa: DESPLIEGUE_PRODUCCION.md
 
 ❌ Backend no responde:
    → Railway logs: railway logs
-   → Verifica PORT=8000 en variables
+   → Verifica PORT=8100 en variables
 
 ❌ OpenAI error:
    → Verifica OPENAI_API_KEY en Railway variables

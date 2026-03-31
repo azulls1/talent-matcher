@@ -62,7 +62,7 @@ OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
 
 # Aplicación
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
 MAX_FILE_SIZE_MB=10
 ```
@@ -115,7 +115,7 @@ Labels de Traefik:
   - traefik.http.routers.iagentek-backend.rule=Host(`api.talentmatcher.iagentek.com.mx`)
   - traefik.http.routers.iagentek-backend.entrypoints=websecure
   - traefik.http.routers.iagentek-backend.tls.certresolver=letsencryptresolver
-  - traefik.http.services.iagentek-backend.loadbalancer.server.port=8000
+  - traefik.http.services.iagentek-backend.loadbalancer.server.port=8100
   - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=https://talentmatcher.iagentek.com.mx
 ```
 
@@ -319,7 +319,7 @@ docker build -t iagentek/talent-matcher-backend:latest ./backend
 ### **3. Traefik Detecta Automáticamente:**
 - Lee labels del contenedor
 - Configura SSL automáticamente
-- Enruta tráfico al puerto 8000
+- Enruta tráfico al puerto 8100
 
 ---
 

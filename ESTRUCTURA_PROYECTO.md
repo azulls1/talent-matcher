@@ -142,7 +142,7 @@ IAGENTEK TALENT MATCHER/
        ▼
 ┌─────────────┐
 │  FRONTEND   │  Angular 19 + Tailwind
-│ localhost   │  http://localhost:4200
+│ localhost   │  http://localhost:4300
 │   :4200     │
 └──────┬──────┘
        │ 2. POST /match

@@ -130,7 +130,7 @@
       OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
       ALLOWED_ORIGINS=https://iagentek.com.mx,https://www.iagentek.com.mx
       ENVIRONMENT=production
-      PORT=8000
+      PORT=8100
       STORAGE_BUCKET_NAME=TalentMatcher_cvs
       MAX_FILE_SIZE_MB=10
    

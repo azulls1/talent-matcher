@@ -19,8 +19,8 @@ class Settings(BaseSettings):
 
     # Application
     ENVIRONMENT: str = "development"
-    PORT: int = 8000
-    ALLOWED_ORIGINS: str = "http://localhost:4200"
+    PORT: int = 8100
+    ALLOWED_ORIGINS: str = "http://localhost:4300"
 
     # Database
     DATABASE_URL: str

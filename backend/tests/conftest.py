@@ -26,7 +26,7 @@ _ENV_DEFAULTS = {
     "ENVIRONMENT": "testing",
     "API_KEY": "",
     "RATE_LIMIT": "1000/minute",
-    "ALLOWED_ORIGINS": "http://localhost:4200",
+    "ALLOWED_ORIGINS": "http://localhost:4300",
 }
 
 for key, value in _ENV_DEFAULTS.items():
@@ -201,9 +201,9 @@ def test_client():
         mock_settings.SUPABASE_ANON_KEY = "test-anon-key"
         mock_settings.SUPABASE_SERVICE_KEY = "test-service-key"
         mock_settings.DATABASE_URL = "postgresql://test:test@localhost:5432/test"
-        mock_settings.PORT = 8000
-        mock_settings.ALLOWED_ORIGINS = "http://localhost:4200"
-        mock_settings.allowed_origins_list = ["http://localhost:4200"]
+        mock_settings.PORT = 8100
+        mock_settings.ALLOWED_ORIGINS = "http://localhost:4300"
+        mock_settings.allowed_origins_list = ["http://localhost:4300"]
         mock_settings.MAX_FILE_SIZE_MB = 10
         mock_settings.max_file_size_bytes = 10 * 1024 * 1024
         mock_settings.API_KEY = ""

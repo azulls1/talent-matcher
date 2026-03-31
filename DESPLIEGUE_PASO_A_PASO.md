@@ -289,7 +289,7 @@ OPENAI_API_KEY=sk-proj-YOUR_OPENAI_API_KEY_HERE
 # ===== Configuración =====
 ALLOWED_ORIGINS=https://iagentek.com.mx,https://www.iagentek.com.mx
 ENVIRONMENT=production
-PORT=8000
+PORT=8100
 MAX_FILE_SIZE_MB=10
 ```
 
@@ -332,13 +332,13 @@ services:
       - DATABASE_URL=${DATABASE_URL}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
       - ENVIRONMENT=production
-      - PORT=8000
+      - PORT=8100
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.iagentek-backend.rule=Host(`api.iagentek.com.mx`)"
       - "traefik.http.routers.iagentek-backend.entrypoints=websecure"
       - "traefik.http.routers.iagentek-backend.tls.certresolver=myresolver"
-      - "traefik.http.services.iagentek-backend.loadbalancer.server.port=8000"
+      - "traefik.http.services.iagentek-backend.loadbalancer.server.port=8100"
       - "traefik.docker.network=web"
     networks:
       - web
@@ -717,7 +717,7 @@ Causas posibles:
    → Verificar labels en docker-compose.yml
    → Verificar que la red "web" exista
 
-3. Firewall bloqueando puerto 8000
+3. Firewall bloqueando puerto 8100
    → Verificar firewall del VPS
 ```
 
