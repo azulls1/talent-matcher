@@ -155,7 +155,7 @@ npm run check
 ```nginx
 server {
     listen 80;
-    server_name talent-matcher.iagentek.com;
+    server_name talentmatcher.iagentek.com.mx;
     root /var/www/frontend/dist/frontend/browser;
     index index.html;
 

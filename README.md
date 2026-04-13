@@ -1,85 +1,166 @@
-# 🚀 IAgentek Talent Matcher
+# IAgentek Talent Matcher
 
-**Plataforma de análisis inteligente de CVs con IA avanzada**
+**Plataforma de analisis inteligente de CVs con IA avanzada**
 
-Sistema enterprise para matching automatizado de candidatos con vacantes usando GPT-4o Vision, análisis semántico avanzado y algoritmos de matching inteligente.
-
----
-
-## ✨ **CARACTERÍSTICAS PRINCIPALES**
-
-### 🤖 **Inteligencia Artificial Avanzada:**
-- ✅ **GPT-4o Vision** - Análisis de imágenes/logos en CVs
-- ✅ **GPT-3.5-turbo** - Procesamiento de texto y análisis
-- ✅ **Text-Embedding-ada-002** - Búsqueda semántica vectorial
-- ✅ **Resumen Ejecutivo IA** - Síntesis personalizada por candidato
-
-### 🔍 **Análisis Multi-Fuente:**
-- ✅ Extracción de texto de PDFs
-- ✅ Detección de tecnologías en imágenes
-- ✅ Scraping automático de GitHub (repos, lenguajes)
-- ✅ Scraping automático de Portfolio/Website
-- ✅ Análisis de experiencia desde fechas
-
-### 📊 **Matching Avanzado (V4.0):**
-- ✅ **Fuzzy Matching** - Levenshtein Distance
-- ✅ **TF-IDF** - Ponderación por importancia
-- ✅ **Taxonomy Masiva** - 1000+ términos, 60+ categorías
-- ✅ **Semantic Search** - Embeddings vectoriales
-- ✅ **Bonuses Inteligentes** - Experiencia, coverage, seniority
-
-### 🎨 **Frontend Premium 2025:**
-- ✅ Diseño moderno (Dark Blue + Gold)
-- ✅ Glassmorphism UI
-- ✅ Drag & Drop para CVs
-- ✅ Perfil detallado del candidato
-- ✅ Animaciones y efectos suaves
-- ✅ Responsive design
-
-### 🌍 **Versatilidad Universal:**
-- ✅ Funciona para **cualquier industria**
-- ✅ Funciona para **cualquier candidato**
-- ✅ Con o sin URLs en el CV
-- ✅ Con o sin imágenes
-- ✅ Flexible y adaptativo
-
-### 🔐 **Seguridad Enterprise:**
-- ✅ Protección de credenciales
-- ✅ Sanitización automática de logs
-- ✅ Sin exposición de datos sensibles
-- ✅ Validación de inputs
-- ✅ CORS restrictivo
-- ✅ Docs deshabilitadas en producción
+Sistema enterprise para matching automatizado de candidatos con vacantes usando GPT-4o Vision, analisis semantico avanzado y algoritmos de matching inteligente.
 
 ---
 
-## 📋 **INICIO RÁPIDO**
+## Caracteristicas Principales
 
-### **1. Requisitos:**
+### Inteligencia Artificial Avanzada
+- **GPT-4o Vision** - Analisis de imagenes/logos en CVs
+- **GPT-3.5-turbo** - Procesamiento de texto y analisis
+- **Text-Embedding-ada-002** - Busqueda semantica vectorial
+- **Resumen Ejecutivo IA** - Sintesis personalizada por candidato
+
+### Analisis Multi-Fuente
+- Extraccion de texto de PDFs
+- Deteccion de tecnologias en imagenes
+- Scraping automatico de GitHub (repos, lenguajes)
+- Scraping automatico de Portfolio/Website
+- Analisis de experiencia desde fechas
+
+### Matching Avanzado (V4.0)
+- **Fuzzy Matching** - Levenshtein Distance
+- **TF-IDF** - Ponderacion por importancia
+- **Taxonomy Masiva** - 1000+ terminos, 60+ categorias
+- **Semantic Search** - Embeddings vectoriales
+- **Bonuses Inteligentes** - Experiencia, coverage, seniority
+
+### Frontend Premium
+- Diseno moderno (Dark Blue + Gold)
+- Glassmorphism UI
+- Drag & Drop para CVs
+- Perfil detallado del candidato
+- Animaciones y efectos suaves
+- Responsive design
+
+### Seguridad Enterprise
+- Proteccion de credenciales
+- Sanitizacion automatica de logs
+- CORS restrictivo
+- API Key authentication
+- Rate limiting
+- Docs deshabilitadas en produccion
+- Usuario no-root en Docker
+
+---
+
+## URLs de Produccion
+
+| Servicio | URL |
+|----------|-----|
+| **Frontend** | https://talentmatcher.iagentek.com.mx |
+| **Backend API** | https://talentmatcher-api.iagentek.com.mx |
+
+---
+
+## Arquitectura
+
 ```
-- Node.js 18+ (solo para frontend)
+                        ┌─────────────┐
+                        │   USUARIOS  │
+                        └──────┬──────┘
+                               │ HTTPS
+                               ▼
+                        ┌─────────────┐
+                        │   TRAEFIK   │
+                        │  (Reverse   │
+                        │   Proxy +   │
+                        │   SSL/TLS)  │
+                        └──────┬──────┘
+                               │
+                 ┌─────────────┴─────────────┐
+                 │                           │
+                 ▼                           ▼
+   ┌──────────────────────┐   ┌──────────────────────┐
+   │      FRONTEND        │   │      BACKEND API     │
+   │    Angular 19        │   │      FastAPI          │
+   │    Tailwind CSS      │   │      Python 3.13      │
+   │    Nginx             │   │      Port 8100        │
+   │                      │   └──────────┬───────────┘
+   │  talentmatcher.      │              │
+   │  iagentek.com.mx     │       ┌──────┴──────┐
+   └──────────────────────┘       │             │
+                                  ▼             ▼
+                           ┌──────────┐  ┌──────────┐
+                           │  REDIS   │  │ SUPABASE │
+                           │  Cache   │  │ PostgreSQL│
+                           │          │  │ pgvector │
+                           └──────────┘  │ Storage  │
+                                         └──────────┘
+```
+
+---
+
+## Tecnologias
+
+### Backend
+- FastAPI 0.109.0
+- OpenAI API (GPT-4o, GPT-3.5, Embeddings)
+- Supabase (PostgreSQL + pgvector)
+- Redis 7 (cache + rate limiting)
+- PyPDF2 + pdfplumber
+- BeautifulSoup4 + aiohttp
+- Rapidfuzz
+- Pydantic
+
+### Frontend
+- Angular 19
+- TypeScript 5.7
+- Tailwind CSS 3.4
+- RxJS
+
+### Database
+- PostgreSQL 15
+- pgvector (busqueda vectorial)
+- Supabase Storage
+
+### Infraestructura
+- Docker + Docker Swarm
+- Traefik (reverse proxy + SSL)
+- Redis 7 Alpine
+
+---
+
+## Inicio Rapido
+
+### Requisitos
+```
+- Node.js 18+
 - Python 3.13+
+- Docker + Docker Compose
 - Cuenta Supabase
 - API Key de OpenAI
 ```
 
-### **2. Configurar Backend:**
+### Desarrollo Local
+
 ```bash
+# Clonar repositorio
+git clone https://github.com/azulls1/talent-matcher.git
+cd talent-matcher
+
+# Configurar backend
 cd backend
 cp env.example.txt .env
 # Editar .env con tus credenciales
-pip install -r requirements.txt
-python -m app.main
+
+# Levantar con Docker Compose (desarrollo local)
+cd ..
+docker-compose -f docker-compose.local.yml up --build
 ```
 
-### **3. Configurar Frontend:**
-```bash
-cd frontend
-npm install
-npm start
-```
+**URLs locales:**
+| Servicio | URL |
+|----------|-----|
+| Frontend | http://localhost:4300 |
+| Backend API | http://localhost:8100 |
+| Redis | localhost:6380 |
 
-### **4. Configurar Base de Datos:**
+### Configurar Base de Datos
+
 ```sql
 -- En Supabase SQL Editor, ejecutar en orden:
 1. backend/database/01_enable_pgvector.sql
@@ -89,78 +170,65 @@ npm start
 5. backend/database/05_storage_rls_policies.sql
 ```
 
-📖 **Guías Detalladas:**
-- `LISTO_PARA_PRODUCCION.md` - Despliegue completo
-- `DESPLIEGUE_PRODUCCION.md` - Guía paso a paso
-- `SEGURIDAD.md` - Medidas de seguridad
-
 ---
 
-## 🏗️ **ARQUITECTURA**
+## Despliegue en Produccion
 
-```
-┌─────────────┐
-│   USUARIOS  │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────────┐         ┌───────────────┐
-│   FRONTEND      │◄────────│   BACKEND     │
-│   Angular 19    │  API    │   FastAPI     │
-│   Tailwind CSS  │         │   Python 3.13 │
-└─────────────────┘         └───────┬───────┘
-                                    │
-                                    ▼
-                            ┌──────────────┐
-                            │   DATABASE   │
-                            │   Supabase   │
-                            │   PostgreSQL │
-                            │   + pgvector │
-                            └──────────────┘
+### Docker Swarm (Recomendado)
+
+```bash
+# Crear red externa
+docker network create --driver overlay iagenteknet
+
+# Desplegar stack
+docker stack deploy -c docker-compose.yml talentmatcher
 ```
 
+Traefik se encarga automaticamente de:
+- Routing por dominio
+- Certificados SSL (Let's Encrypt)
+- CORS headers
+- Load balancing
+
+### Variables de Entorno Requeridas
+
+```env
+# Supabase
+SUPABASE_URL=https://tu-proyecto.supabase.co
+SUPABASE_ANON_KEY=tu-anon-key
+SUPABASE_SERVICE_KEY=tu-service-key
+DATABASE_URL=postgresql://...
+
+# OpenAI
+OPENAI_API_KEY=sk-...
+
+# Seguridad
+API_KEY=tu-api-key-segura
+ALLOWED_ORIGINS=https://talentmatcher.iagentek.com.mx
+
+# Opcional
+RATE_LIMIT=10/minute
+MAX_FILE_SIZE_MB=10
+```
+
 ---
 
-## 🛠️ **TECNOLOGÍAS**
-
-### **Backend:**
-- FastAPI 0.109.0
-- OpenAI API (GPT-4o, GPT-3.5, Embeddings)
-- Supabase (PostgreSQL + pgvector)
-- PyPDF2 + pdfplumber
-- BeautifulSoup4 + aiohttp
-- Rapidfuzz
-- Pydantic
-
-### **Frontend:**
-- Angular 19
-- TypeScript 5.7
-- Tailwind CSS 3.4
-- RxJS
-
-### **Database:**
-- PostgreSQL 15
-- pgvector (búsqueda vectorial)
-- Supabase Storage
-
----
-
-## 📊 **FLUJO DE ANÁLISIS**
+## Flujo de Analisis
 
 ```
 1. Usuario sube CV (PDF o texto)
    ↓
-2. Extracción de texto del PDF
+2. Extraccion de texto del PDF
    ↓
-3. GPT-4o Vision analiza imágenes → +N skills
+3. GPT-4o Vision analiza imagenes → +N skills
    ↓
 4. GPT-3.5 analiza texto del CV → +N skills
    ↓
 5. Sistema detecta URLs (GitHub/Portfolio)
    ↓
-6. Scraping automático → +N skills
+6. Scraping automatico → +N skills
    ↓
-7. Categorización dinámica de skills
+7. Categorizacion dinamica de skills
    ↓
 8. GPT-3.5 analiza Job Description
    ↓
@@ -173,119 +241,70 @@ npm start
 
 ---
 
-## 🔐 **SEGURIDAD**
-
-Ver `SEGURIDAD.md` para detalles completos.
-
-### **Protecciones Implementadas:**
-- ✅ Variables de entorno para todas las credenciales
-- ✅ Sanitización automática de logs (API keys, emails, teléfonos)
-- ✅ Validación de credenciales al inicio
-- ✅ CORS restrictivo
-- ✅ Docs deshabilitadas en producción
-- ✅ Mensajes de error genéricos
-- ✅ .gitignore estricto
-- ✅ Usuario no-root en Docker
-
----
-
-## 📚 **DOCUMENTACIÓN**
+## Estructura del Proyecto
 
 ```
-README.md                      - Este archivo
-SEGURIDAD.md                   - Medidas de seguridad
-LISTO_PARA_PRODUCCION.md      - Resumen de despliegue
-DESPLIEGUE_PRODUCCION.md      - Guía completa de despliegue
-DESPLIEGUE_RAPIDO.txt         - Guía visual rápida
-CHECKLIST_DESPLIEGUE.md       - Checklist interactivo
-PROYECTO_COMPLETO_FINAL.md    - Características completas
-CREDENCIALES.md               - Template de credenciales
+talent-matcher/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI entry point
+│   │   ├── api/endpoints.py     # API routes
+│   │   ├── services/            # Business logic
+│   │   └── models/              # Pydantic models
+│   ├── database/                # SQL migration scripts
+│   ├── Dockerfile               # Production build
+│   ├── Dockerfile.local         # Development build
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── app/                 # Angular components
+│   │   └── environments/        # Environment configs
+│   ├── nginx.conf               # SPA routing
+│   ├── Dockerfile               # Production build
+│   └── Dockerfile.local         # Development build
+├── docker-compose.yml           # Production (Docker Swarm + Traefik)
+├── docker-compose.local.yml     # Local development
+└── README.md
 ```
 
 ---
 
-## 🚀 **DESPLIEGUE**
+## API Endpoints
 
-### **Producción Recomendada:**
+| Metodo | Endpoint | Descripcion |
+|--------|----------|-------------|
+| `GET` | `/` | Root - info del servicio |
+| `GET` | `/health` | Health check |
+| `POST` | `/match` | Matching CV vs Job Description |
 
-```
-Frontend:  Hostinger (o cualquier hosting estático)
-Backend:   Railway / VPS + Docker
-Database:  Supabase (PostgreSQL + Storage)
-```
+### Ejemplo de uso
 
-Ver `LISTO_PARA_PRODUCCION.md` para instrucciones completas.
-
----
-
-## 📝 **LICENCIA**
-
-Propietario: Samael Hernández  
-Email: azull.samael@gmail.com  
-Website: iagentek.com
-
----
-
-## 🎯 **CARACTERÍSTICAS DESTACADAS**
-
-### **1. Score Balanceado y Humano:**
-```
-El sistema matchea como un reclutador humano:
-- Da crédito parcial por skills similares
-- Considera experiencia relevante
-- Bonifica candidatos completos
-- Detecta seniority
-```
-
-### **2. Universal para Cualquier Industria:**
-```
-Tech, Finanzas, Salud, Legal, Marketing, HR, 
-Manufacturing, Education, Retail, etc.
-```
-
-### **3. Análisis Completo:**
-```
-- Contact Info
-- Skills (categorizadas)
-- Experience (años + detalles)
-- Education
-- Languages
-- Certifications
-- URLs enriquecidas
-- Resumen ejecutivo IA
-```
-
-### **4. Performance:**
-```
-- Análisis: ~15-20 segundos
-- Matching: Sub-segundo
-- Storage: Supabase (escalable)
-- Frontend: Optimizado (cache, compression)
+```bash
+curl -X POST https://talentmatcher-api.iagentek.com.mx/match \
+  -H "X-API-Key: tu-api-key" \
+  -F "cv=@curriculum.pdf" \
+  -F "job_description=Se busca desarrollador Python..."
 ```
 
 ---
 
-## 🤝 **CONTRIBUCIONES**
+## Documentacion Adicional
 
-Este es un proyecto propietario. Para consultas o colaboraciones:
-
-📧 azull.samael@gmail.com  
-🌐 iagentek.com
-
----
-
-## 🎉 **ESTADO DEL PROYECTO**
-
-```
-✅ Desarrollo: COMPLETO
-✅ Testing: COMPLETO
-✅ Seguridad: BLINDADO
-✅ Documentación: COMPLETA
-✅ Listo para Producción: SÍ
-```
+| Archivo | Descripcion |
+|---------|-------------|
+| `SEGURIDAD.md` | Medidas de seguridad |
+| `LISTO_PARA_PRODUCCION.md` | Resumen de despliegue |
+| `DESPLIEGUE_PRODUCCION.md` | Guia completa de despliegue |
+| `CHECKLIST_DESPLIEGUE.md` | Checklist interactivo |
 
 ---
 
-**Desarrollado por Samael Hernández**  
-Powered by OpenAI GPT-4o Vision + FastAPI + Angular 19 + Supabase
+## Licencia
 
+Propietario: Samael Hernandez
+Email: azull.samael@gmail.com
+Website: iagentek.com.mx
+
+---
+
+Desarrollado por **Samael Hernandez** | Powered by OpenAI GPT-4o Vision + FastAPI + Angular 19 + Supabase

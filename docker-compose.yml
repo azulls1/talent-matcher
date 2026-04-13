@@ -35,7 +35,7 @@ services:
     ## Application Configuration
       - ENVIRONMENT=${ENVIRONMENT:-production}
       - PORT=${PORT:-8100}
-      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://talent-matcher.iagentek.com.mx}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://talentmatcher.iagentek.com.mx}
       - MAX_FILE_SIZE_MB=${MAX_FILE_SIZE_MB:-10}
 
     ## Security
@@ -61,7 +61,7 @@ services:
           memory: 512M
       labels:
         - traefik.enable=true
-        - traefik.http.routers.iagentek-backend.rule=Host(`apitalent-matcher.iagentek.com.mx`) ## URL del Backend API
+        - traefik.http.routers.iagentek-backend.rule=Host(`talentmatcher-api.iagentek.com.mx`) ## URL del Backend API
         - traefik.http.routers.iagentek-backend.entrypoints=websecure
         - traefik.http.routers.iagentek-backend.priority=1
         - traefik.http.routers.iagentek-backend.tls.certresolver=letsencryptresolver
@@ -69,7 +69,7 @@ services:
         - traefik.http.services.iagentek-backend.loadbalancer.server.port=8100
         - traefik.http.services.iagentek-backend.loadbalancer.passHostHeader=true
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolallowmethods=GET,POST,PUT,DELETE,OPTIONS
-        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=${ALLOWED_ORIGINS:-https://talent-matcher.iagentek.com.mx}
+        - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=${ALLOWED_ORIGINS:-https://talentmatcher.iagentek.com.mx}
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolmaxage=100
         - traefik.http.middlewares.iagentek-cors.headers.addvaryheader=true
         - traefik.http.routers.iagentek-backend.middlewares=iagentek-cors@docker
@@ -101,7 +101,7 @@ services:
           memory: 128M
       labels:
         - traefik.enable=true
-        - traefik.http.routers.iagentek-frontend.rule=Host(`talent-matcher.iagentek.com.mx`) ## URL del Frontend
+        - traefik.http.routers.iagentek-frontend.rule=Host(`talentmatcher.iagentek.com.mx`) ## URL del Frontend
         - traefik.http.routers.iagentek-frontend.entrypoints=websecure
         - traefik.http.routers.iagentek-frontend.priority=1
         - traefik.http.routers.iagentek-frontend.tls.certresolver=letsencryptresolver
