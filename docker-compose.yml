@@ -30,7 +30,7 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
 
     ## Redis Configuration
-      - REDIS_URL=redis://redis:6380/0
+      - REDIS_URL=redis://redis:6379/0
 
     ## Application Configuration
       - ENVIRONMENT=${ENVIRONMENT:-production}
@@ -43,8 +43,7 @@ services:
       - RATE_LIMIT=${RATE_LIMIT:-10/minute}
 
     depends_on:
-      redis:
-        condition: service_healthy
+      - redis
 
     deploy:
       mode: replicated
@@ -72,7 +71,7 @@ services:
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolalloworiginlist=${ALLOWED_ORIGINS:-https://talentmatcher.iagentek.com.mx}
         - traefik.http.middlewares.iagentek-cors.headers.accesscontrolmaxage=100
         - traefik.http.middlewares.iagentek-cors.headers.addvaryheader=true
-        - traefik.http.routers.iagentek-backend.middlewares=iagentek-cors@docker
+        - traefik.http.routers.iagentek-backend.middlewares=iagentek-cors@swarm
 
   frontend:
     image: iagentek/talent-matcher-frontend:latest ## Frontend de Talent Matcher
